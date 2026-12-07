@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>StudyPath KH – Demo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7dde1;
+        --ground: #c9dc9e;
+        --win: #fbf8e3;
+        --ink: #2a2a2a;
+        --line: #2a2a2a;
+        --btn: #c9dc9e;
+        --accent: #d9506e;
+        --muted: #6b6b6b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #2d2433;
+          --ground: #46562f;
+          --win: #3b3341;
+          --ink: #f3ecf0;
+          --line: #f3ecf0;
+          --btn: #5d7340;
+          --accent: #ff8fa9;
+          --muted: #b9aeb8;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #2d2433;
+        --ground: #46562f;
+        --win: #3b3341;
+        --ink: #f3ecf0;
+        --line: #f3ecf0;
+        --btn: #5d7340;
+        --accent: #ff8fa9;
+        --muted: #b9aeb8;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Quicksand, "Noto Sans Khmer", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      :lang(km),
+      .km {
+        font-family: "Noto Sans Khmer", Quicksand, sans-serif;
+        line-height: 1.8;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 10;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+      }
+      .top b {
+        font-size: 18px;
+      }
+      .top .r {
+        display: flex;
+        gap: 8px;
+      }
+      .chip {
+        border: 2px solid var(--line);
+        background: var(--win);
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 6px 12px;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        min-height: 40px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 28px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8px 24px 220px;
+      }
+      .icons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 10px;
+        align-content: start;
+      }
+      .ic {
+        white-space: nowrap;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        text-align: center;
+        padding: 4px;
+      }
+      .ic span.e {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 2px;
+        border-radius: 50%;
+        background: var(--win);
+        border: 2px solid var(--line);
+        font-size: 26px;
+      }
+      .ic[aria-current="true"] span.e {
+        background: var(--btn);
+      }
+      .win {
+        background: var(--win);
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        box-shadow: 4px 4px 0 var(--line);
+        min-height: 380px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line);
+      }
+      .bar i:nth-child(1) {
+        background: #ef6b6b;
+      }
+      .bar i:nth-child(2) {
+        background: #f4c84a;
+      }
+      .bar i:nth-child(3) {
+        background: #8fbf7a;
+      }
+      .bar em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 14px;
+      }
+      .pane {
+        display: none;
+        padding: 22px 20px 26px;
+      }
+      .pane.on {
+        display: block;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.25;
+        margin: 6px 0;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 6px 0;
+      }
+      .m {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .btn {
+        display: inline-block;
+        border: 2px solid var(--line);
+        background: var(--btn);
+        color: var(--ink);
+        border-radius: 5px;
+        padding: 10px 18px;
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        min-height: 44px;
+        margin: 6px 8px 0 0;
+      }
+      .btn.alt {
+        background: var(--win);
+      }
+      .center {
+        text-align: center;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      input {
+        width: 100%;
+        border: 2px solid var(--line);
+        background: var(--win);
+        color: var(--ink);
+        border-radius: 5px;
+        padding: 10px;
+        font: inherit;
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 12px;
+        margin: 10px 0;
+      }
+      .card b {
+        display: block;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 0 8px;
+        margin-right: 4px;
+      }
+      .dl {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .cvp {
+        background: #fff;
+        color: #222;
+        border: 1px solid #bbb;
+        padding: 14px;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      .cvp h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 6px 0;
+      }
+      .ok {
+        color: #2e8b57;
+        font-weight: 700;
+      }
+      .no {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        place-items: center;
+        z-index: 20;
+        padding: 16px;
+      }
+      .modal.on {
+        display: grid;
+      }
+      .modal .win {
+        max-width: 340px;
+        width: 100%;
+        min-height: 0;
+        padding: 20px;
+        text-align: center;
+      }
+      .qr {
+        width: 170px;
+        height: 170px;
+        margin: 10px auto;
+        border: 2px dashed var(--line);
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .ground {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 70px;
+        background: var(--ground);
+        border-top: 2px solid var(--line);
+        z-index: 1;
+        pointer-events: none;
+      }
+      .duo {
+        position: fixed;
+        left: 10px;
+        bottom: 46px;
+        z-index: 3;
+        display: flex;
+        gap: 70px;
+        pointer-events: none;
+        color: var(--ink);
+      }
+      .who {
+        position: relative;
+        width: 96px;
+      }
+      .fig {
+        width: 96px;
+        height: auto;
+        display: block;
+        stroke: var(--ink);
+        stroke-width: 4.5;
+        overflow: visible;
+      }
+      .fig .armL,
+      .fig .armR {
+        transform-origin: 62px 84px;
+      }
+      .who.talk .armR {
+        animation: wr 0.7s ease-in-out infinite alternate;
+      }
+      .who.talk .armL {
+        animation: wl 0.7s ease-in-out 0.15s infinite alternate;
+      }
+      @keyframes wr {
+        from {
+          transform: rotate(-8deg);
+        }
+        to {
+          transform: rotate(-38deg);
+        }
+      }
+      @keyframes wl {
+        from {
+          transform: rotate(8deg);
+        }
+        to {
+          transform: rotate(30deg);
+        }
+      }
+      .who.talk .fig {
+        animation: bob 0.7s ease-in-out infinite alternate;
+      }
+      @keyframes bob {
+        to {
+          transform: translateY(-3px);
+        }
+      }
+      .bubble {
+        position: absolute;
+        bottom: 100%;
+        margin-bottom: 8px;
+        left: -4px;
+        width: min(230px, 62vw);
+        background: var(--win);
+        color: var(--ink);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+        transition: 0.25s;
+      }
+      .bubble::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 38px;
+        border: 8px solid transparent;
+        border-top-color: var(--line);
+      }
+      .who.b .bubble {
+        left: -60px;
+      }
+      .who.b .bubble::after {
+        left: 98px;
+      }
+      .who.talk .bubble {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .who.talk .armR,
+        .who.talk .armL,
+        .who.talk .fig {
+          animation: none;
+        }
+      }
+      .feat {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin: 7px 0;
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+        min-height: 46px;
+      }
+      .feat:hover {
+        background: var(--btn);
+      }
+      select,
+      textarea {
+        width: 100%;
+        border: 2px solid var(--line);
+        background: var(--win);
+        color: var(--ink);
+        border-radius: 5px;
+        padding: 10px;
+        font: inherit;
+        font-size: 16px;
+      }
+      .ring {
+        position: relative;
+        width: 170px;
+        height: 170px;
+        margin: 8px auto;
+      }
+      .ring svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .ring circle {
+        fill: none;
+        stroke-width: 10;
+      }
+      .rb {
+        stroke: var(--btn);
+      }
+      .rf {
+        stroke: var(--accent);
+        stroke-linecap: round;
+        stroke-dasharray: 326.7;
+        transition: stroke-dashoffset 0.25s linear;
+      }
+      .tt {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      .tt span {
+        font-size: 34px;
+        font-weight: 700;
+      }
+      .tt b {
+        font-size: 22px;
+      }
+      .pre {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .acts {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .rp {
+        font-size: 14px;
+        margin: 6px 0 0 10px;
+        padding-left: 8px;
+        border-left: 3px solid var(--btn);
+      }
+      .rbox {
+        margin-top: 8px;
+      }
+      @media (min-width: 1000px) {
+        .win {
+          min-height: 460px;
+        }
+        .pane {
+          padding: 28px 32px 32px;
+        }
+        .duo {
+          left: 28px;
+          bottom: 56px;
+          gap: 120px;
+        }
+        .who,
+        .fig {
+          width: 130px;
+        }
+        .bubble {
+          width: 270px;
+          font-size: 15px;
+        }
+        .bubble::after {
+          left: 50px;
+        }
+        .who.b .bubble {
+          left: -80px;
+        }
+        .who.b .bubble::after {
+          left: 130px;
+        }
+        .ground {
+          height: 80px;
+        }
+      }
+      @media (max-width: 760px) {
+        .stage {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding: 4px 12px 210px;
+        }
+        .icons {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px 2px;
+        }
+        .ic {
+          font-size: 11px;
+          padding: 2px 0;
+        }
+        .ic span.e {
+          width: 44px;
+          height: 44px;
+          font-size: 21px;
+        }
+        .win {
+          min-height: 300px;
+        }
+        .pane {
+          padding: 18px 14px 22px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .top {
+          padding: 10px 12px;
+        }
+        .duo {
+          left: 6px;
+          gap: 46px;
+          bottom: 42px;
+        }
+        .who,
+        .fig {
+          width: 70px;
+        }
+        .bubble {
+          font-size: 13px;
+          width: min(215px, 66vw);
+        }
+        .bubble::after {
+          left: 30px;
+        }
+        .who.b .bubble {
+          left: -50px;
+        }
+        .who.b .bubble::after {
+          left: 88px;
+        }
+        .ground {
+          height: 56px;
+        }
+        .btn {
+          width: 100%;
+          margin-right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div>
+        <b data-en="StudyPath KH" data-km="ផ្លូវសិក្សា KH"></b>
+        <span class="m" data-en="(demo)" data-km="(គំរូ)"></span>
+      </div>
+      <div class="r">
+        <button class="chip" id="lang" aria-label="Language">ខ្មែរ</button
+        ><button class="chip" id="theme" aria-label="Theme">🌙</button>
+      </div>
+    </div>
+
+    <main class="stage">
+      <nav class="icons" aria-label="Menu">
+        <button class="ic" data-go="home">
+          <span class="e">🏠</span
+          ><span class="t" data-en="home" data-km="ទំព័រដើម"></span>
+        </button>
+        <button class="ic" data-go="cv">
+          <span class="e">📄</span
+          ><span class="t" data-en="make CV" data-km="បង្កើត CV"></span>
+        </button>
+        <button class="ic" data-go="grade12">
+          <span class="e">🎓</span
+          ><span class="t" data-en="grade 12" data-km="ថ្នាក់ទី១២"></span>
+        </button>
+        <button class="ic" data-go="jobs">
+          <span class="e">💼</span
+          ><span class="t" data-en="job hub" data-km="ការងារ"></span>
+        </button>
+        <button class="ic" data-go="scholarships">
+          <span class="e">🏆</span
+          ><span class="t" data-en="scholarships" data-km="អាហារូបករណ៍"></span>
+        </button>
+        <button class="ic" data-go="community">
+          <span class="e">👥</span
+          ><span class="t" data-en="community" data-km="សហគមន៍"></span>
+        </button>
+        <button class="ic" data-go="contact">
+          <span class="e">💬</span
+          ><span class="t" data-en="contact" data-km="ទំនាក់ទំនង"></span>
+        </button>
+      </nav>
+
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><em id="ttl"></em></div>
+
+        <section class="pane" id="home">
+          <h1
+            class="center"
+            data-en="hi! I’m your study and career helper"
+            data-km="សួស្តី! ខ្ញុំជាជំនួយការសិក្សា និងការងាររបស់អ្នក"
+          ></h1>
+          <p
+            class="m center"
+            data-en="Here is everything you can do:"
+            data-km="នេះជាអ្វីដែលអ្នកអាចធ្វើបាន៖"
+          ></p>
+          <button class="feat" data-go="cv">
+            <span>📄</span
+            ><span
+              data-en="Make a CV in Khmer or English"
+              data-km="បង្កើត CV ជាភាសាខ្មែរ ឬអង់គ្លេស"
+            ></span>
+          </button>
+          <button class="feat" data-go="grade12">
+            <span>🎓</span
+            ><span
+              data-en="Grade 12 practice with Khmer explanations"
+              data-km="លំហាត់ថ្នាក់ទី១២ មានការពន្យល់ជាភាសាខ្មែរ"
+            ></span>
+          </button>
+          <button class="feat" data-go="grade12">
+            <span>⏰</span
+            ><span
+              data-en="Cute study timer to help you focus"
+              data-km="ម៉ោងសិក្សាគួរឱ្យស្រលាញ់ ជួយឱ្យអ្នកផ្តោតអារម្មណ៍"
+            ></span>
+          </button>
+          <button class="feat" data-go="scholarships">
+            <span>🏆</span
+            ><span
+              data-en="Verified scholarships with deadlines"
+              data-km="អាហារូបករណ៍ដែលបានផ្ទៀងផ្ទាត់ មានថ្ងៃផុតកំណត់"
+            ></span>
+          </button>
+          <button class="feat" data-go="jobs">
+            <span>💼</span
+            ><span
+              data-en="Job hub for fresh graduates and interns"
+              data-km="មជ្ឈមណ្ឌលការងារសម្រាប់និស្សិតទើបចប់ និងកម្មសិក្សា"
+            ></span>
+          </button>
+          <button class="feat" data-go="community">
+            <span>👥</span
+            ><span
+              data-en="Community to ask questions and help each other"
+              data-km="សហគមន៍សម្រាប់សួរសំណួរ និងជួយគ្នាទៅវិញទៅមក"
+            ></span>
+          </button>
+          <p class="center">
+            <button
+              class="btn"
+              data-go="cv"
+              data-en="Make my CV"
+              data-km="បង្កើត CV របស់ខ្ញុំ"
+            ></button
+            ><button
+              class="btn alt"
+              data-go="contact"
+              data-en="Contact me"
+              data-km="ទាក់ទងមក"
+            ></button>
+          </p>
+        </section>
+
+        <section class="pane" id="cv">
+          <h2 data-en="Make my CV" data-km="បង្កើត CV របស់ខ្ញុំ"></h2>
+          <label data-en="Full name" data-km="ឈ្មោះពេញ"></label
+          ><input id="fn" value="Sok Dara" />
+          <label
+            data-en="School / University"
+            data-km="សាលា / សាកលវិទ្យាល័យ"
+          ></label
+          ><input id="fs" value="Royal University of Phnom Penh" />
+          <label
+            data-en="Skills (comma separated)"
+            data-km="ជំនាញ (ញែកដោយក្បៀស)"
+          ></label
+          ><input id="fk" value="Excel, English, Teamwork" />
+          <div class="cvp" id="pv"></div>
+          <p>
+            <button
+              class="btn"
+              id="dlb"
+              data-en="Download PDF – $1"
+              data-km="ទាញយក PDF – $1"
+            ></button>
+          </p>
+          <p
+            class="m"
+            data-en="Demo only: the real site makes a clean PDF after payment."
+            data-km="គ្រាន់តែជាគំរូ៖ គេហទំព័រពិតនឹងបង្កើត PDF បន្ទាប់ពីបង់ប្រាក់។"
+          ></p>
+        </section>
+
+        <section class="pane" id="grade12">
+          <h2 data-en="Grade 12 practice" data-km="លំហាត់ថ្នាក់ទី១២"></h2>
+          <p
+            class="m"
+            data-en="Free sample question"
+            data-km="សំណួរសាកល្បងឥតគិតថ្លៃ"
+          ></p>
+          <div class="card">
+            <b
+              data-en="Math: if 2x + 4 = 10, what is x?"
+              data-km="គណិតវិទ្យា៖ បើ 2x + 4 = 10 តើ x ស្មើប៉ុន្មាន?"
+            ></b>
+            <button class="btn alt opt" data-a="0">x = 2</button
+            ><button class="btn alt opt" data-a="1">x = 3</button
+            ><button class="btn alt opt" data-a="0">x = 4</button>
+            <p id="res"></p>
+          </div>
+          <button
+            class="btn"
+            data-en="Unlock full pack – $0.50"
+            data-km="ដោះសោកញ្ចប់ពេញ – $0.50"
+          ></button>
+          <p
+            class="m"
+            data-en="Real packs: 20 questions with Khmer explanations."
+            data-km="កញ្ចប់ពិត៖ ២០សំណួរ មានការពន្យល់ជាភាសាខ្មែរ។"
+          ></p>
+          <div class="card center">
+            <b data-en="Study timer" data-km="ម៉ោងសិក្សា"></b>
+            <div class="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="rb" cx="60" cy="60" r="52" />
+                <circle class="rf" id="rf" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="tt"><b>📚</b><span id="tface">25:00</span></div>
+            </div>
+            <p id="tmsg" role="status"></p>
+            <div class="pre">
+              <button class="chip" data-m="15">15</button
+              ><button class="chip" data-m="25">25</button
+              ><button class="chip" data-m="45">45</button
+              ><input
+                id="tc"
+                type="number"
+                min="1"
+                max="180"
+                value="25"
+                style="width: 80px"
+                aria-label="minutes"
+              /><span data-en="min" data-km="នាទី"></span>
+            </div>
+            <button class="btn" id="tgo"></button
+            ><button
+              class="btn alt"
+              id="trs"
+              data-en="Reset"
+              data-km="កំណត់ឡើងវិញ"
+            ></button>
+          </div>
+        </section>
+
+        <section class="pane" id="jobs">
+          <h2 data-en="Job hub" data-km="មជ្ឈមណ្ឌលការងារ"></h2>
+          <p
+            class="m"
+            data-en="Sample data – verified weekly in the real site"
+            data-km="ទិន្នន័យគំរូ – ផ្ទៀងផ្ទាត់រាល់សប្តាហ៍ក្នុងគេហទំព័រពិត"
+          ></p>
+          <div class="card">
+            <b>Junior Accountant</b><span class="tag">Phnom Penh</span
+            ><span class="tag">Fresh grad OK</span>
+            <p class="m">
+              <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>: 20 Dec
+              2026
+            </p>
+          </div>
+          <div class="card">
+            <b>Marketing Intern</b><span class="tag">Siem Reap</span
+            ><span class="tag">Internship</span>
+            <p class="m">
+              <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>: 28 Dec
+              2026
+            </p>
+          </div>
+        </section>
+
+        <section class="pane" id="scholarships">
+          <h2 data-en="Scholarships" data-km="អាហារូបករណ៍"></h2>
+          <p
+            class="m"
+            data-en="Sample data – always check the official website"
+            data-km="ទិន្នន័យគំរូ – សូមពិនិត្យគេហទំព័រផ្លូវការជានិច្ច"
+          ></p>
+          <div class="card">
+            <b>Example Government Scholarship</b><span class="tag">Korea</span
+            ><span class="tag">Master</span><span class="tag">Full</span>
+            <p class="m">
+              <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>:
+              <span class="dl">30 Jan 2027</span> ·
+              <span data-en="Last checked" data-km="ពិនិត្យចុងក្រោយ"></span>: 5
+              Dec 2026
+            </p>
+            <button
+              class="btn alt"
+              data-en="Checklist + alerts – $1/month"
+              data-km="បញ្ជីពិនិត្យ + ការជូនដំណឹង – $1/ខែ"
+            ></button>
+          </div>
+        </section>
+
+        <section class="pane" id="community">
+          <h2 data-en="Community" data-km="សហគមន៍"></h2>
+          <p
+            class="m"
+            data-en="Ask questions and help each other."
+            data-km="សួរសំណួរ និងជួយគ្នាទៅវិញទៅមក។"
+          ></p>
+          <div
+            class="card"
+            data-en="Be kind. Never share phone numbers or private details. Report bad posts."
+            data-km="សូមមានសុភាព។ កុំចែករំលែកលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។ សូមរាយការណ៍ប៉ុស្តិ៍មិនសមរម្យ។"
+          ></div>
+          <input id="cn" maxlength="20" />
+          <label data-en="Topic" data-km="ប្រធានបទ"></label
+          ><select id="cg">
+            <option>Grade 12</option>
+            <option>Scholarship</option>
+            <option>CV</option>
+            <option>Jobs</option>
+            <option>General</option>
+          </select>
+          <label></label><textarea id="cx" maxlength="300" rows="3"></textarea>
+          <button class="btn" id="cp" data-en="Post" data-km="ផុស"></button>
+          <p
+            class="m"
+            data-en="Demo: posts stay on your screen only. The real site will share them with everyone."
+            data-km="គំរូ៖ ប៉ុស្តិ៍បង្ហាញតែលើអេក្រង់របស់អ្នក។ គេហទំព័រពិតនឹងចែករំលែកជាមួយអ្នកទាំងអស់គ្នា។"
+          ></p>
+          <div id="feed"></div>
+        </section>
+
+        <section class="pane" id="contact">
+          <h2 data-en="Contact" data-km="ទំនាក់ទំនង"></h2>
+          <p
+            data-en="Telegram: @yourbrand (replace)"
+            data-km="Telegram៖ @yourbrand (ជំនួសដោយរបស់អ្នក)"
+          ></p>
+          <p
+            data-en="TikTok: @yourtiktok (replace)"
+            data-km="TikTok៖ @yourtiktok (ជំនួសដោយរបស់អ្នក)"
+          ></p>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal" id="mod">
+      <div class="win">
+        <h2 data-en="Pay with ABA" data-km="បង់ប្រាក់តាម ABA"></h2>
+        <p
+          data-en="Scan to pay $1.00 · Ref: CV-4821"
+          data-km="ស្កេនដើម្បីបង់ $1.00 · លេខយោង៖ CV-4821"
+        ></p>
+        <div
+          class="qr"
+          data-en="Your ABA QR goes here"
+          data-km="ដាក់ ABA QR របស់អ្នកនៅទីនេះ"
+        ></div>
+        <p
+          class="m"
+          data-en="Demo: no real payment happens here."
+          data-km="គំរូ៖ គ្មានការបង់ប្រាក់ពិតទេ។"
+        ></p>
+        <button class="btn" id="mc" data-en="Close" data-km="បិទ"></button>
+      </div>
+    </div>
+
+    <div class="duo" aria-live="polite">
+      <div class="who g">
+        <div class="bubble" id="bg">
+          <span
+            data-en="hi! I will help you with Grade 12 exams and scholarships"
+            data-km="សួស្តី! ខ្ញុំនឹងជួយអ្នកអំពីការប្រឡងថ្នាក់ទី១២ និងអាហារូបករណ៍"
+          ></span>
+        </div>
+        <svg class="fig girl" viewBox="0 0 120 180" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M34 34 C36 14 78 8 90 28 C100 46 84 68 60 68 C38 68 28 52 34 34"
+            />
+            <path d="M50 12 C66 5 86 10 92 26" />
+            <path d="M30 40 C18 62 24 92 36 104" />
+            <path d="M92 36 C106 62 100 92 88 106" />
+            <path d="M34 32 C50 14 82 14 91 32" />
+            <path d="M42 24 C52 18 70 18 80 24" />
+            <path d="M26 56 C22 76 28 90 32 96" />
+            <circle cx="50" cy="38" r="2.8" fill="currentColor" stroke="none" />
+            <circle cx="73" cy="38" r="2.8" fill="currentColor" stroke="none" />
+            <path d="M53 49 Q62 58 72 49" />
+            <ellipse
+              cx="42"
+              cy="48"
+              rx="7"
+              ry="5"
+              fill="#f5a9b8"
+              stroke="none"
+              opacity=".7"
+            />
+            <ellipse
+              cx="82"
+              cy="48"
+              rx="7"
+              ry="5"
+              fill="#f5a9b8"
+              stroke="none"
+              opacity=".7"
+            />
+            <path d="M61 66 C60 84 63 98 62 106" />
+            <path d="M62 106 L42 134 L84 134 Z" />
+            <path d="M60 134 C58 148 50 158 42 170" />
+            <path d="M62 134 C66 148 76 158 84 170" />
+            <path class="armL" d="M62 84 Q44 92 26 76" />
+            <path class="armR" d="M62 84 Q80 92 98 76" />
+          </g>
+        </svg>
+      </div>
+      <div class="who b">
+        <div class="bubble" id="bb">
+          <span
+            data-en="and I will help you with the CV maker and job hub"
+            data-km="ហើយខ្ញុំនឹងជួយអ្នកអំពីការបង្កើត CV និងការស្វែងរកការងារ"
+          ></span>
+        </div>
+        <svg class="fig boy" viewBox="0 0 120 180" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M34 34 C36 14 78 8 90 28 C100 46 84 68 60 68 C38 68 28 52 34 34"
+            />
+            <path d="M50 12 C66 5 86 10 92 26" />
+            <circle cx="50" cy="38" r="2.8" fill="currentColor" stroke="none" />
+            <circle cx="73" cy="38" r="2.8" fill="currentColor" stroke="none" />
+            <path d="M53 49 Q62 58 72 49" />
+            <ellipse
+              cx="42"
+              cy="48"
+              rx="7"
+              ry="5"
+              fill="#f5a9b8"
+              stroke="none"
+              opacity=".7"
+            />
+            <ellipse
+              cx="82"
+              cy="48"
+              rx="7"
+              ry="5"
+              fill="#f5a9b8"
+              stroke="none"
+              opacity=".7"
+            />
+            <path d="M61 66 C60 84 63 98 62 120" />
+            <path d="M60 120 C58 138 50 152 42 170" />
+            <path d="M62 120 C66 138 76 152 84 170" />
+            <path class="armL" d="M62 84 Q44 92 26 76" />
+            <path class="armR" d="M62 84 Q80 92 98 76" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="ground"></div>
+
+    <script>
+      var lang = "en",
+        view = "home",
+        R = document.documentElement;
+      var names = {
+        home: ["home.", "ទំព័រដើម"],
+        cv: ["make CV.", "បង្កើត CV"],
+        grade12: ["grade 12.", "ថ្នាក់ទី១២"],
+        jobs: ["job hub.", "ការងារ"],
+        scholarships: ["scholarships.", "អាហារូបករណ៍"],
+        community: ["community.", "សហគមន៍"],
+        contact: ["contact.", "ទំនាក់ទំនង"],
+      };
+      function $(s) {
+        return document.querySelector(s);
+      }
+      function paint() {
+        document.querySelectorAll("[data-en]").forEach(function (e) {
+          e.textContent = e.getAttribute(lang == "en" ? "data-en" : "data-km");
+        });
+        R.lang = lang == "en" ? "en" : "km";
+        $("#lang").textContent = lang == "en" ? "ខ្មែរ" : "EN";
+        $("#ttl").textContent = names[view][lang == "en" ? 0 : 1];
+        document.querySelectorAll(".pane").forEach(function (p) {
+          p.classList.toggle("on", p.id == view);
+        });
+        document.querySelectorAll(".ic").forEach(function (b) {
+          b.setAttribute("aria-current", b.dataset.go == view);
+        });
+        pv();
+        ui();
+      }
+      function pv() {
+        var s = $("#fk")
+          .value.split(",")
+          .map(function (x) {
+            return x.trim();
+          })
+          .filter(Boolean)
+          .join(" · ");
+        var h = lang == "en" ? ["Education", "Skills"] : ["Education", "ជំនាញ"];
+        if (lang != "en") h[0] = "ការសិក្សា";
+        $("#pv").innerHTML =
+          "<h3></h3><p class='m' id='a'></p><b>" +
+          h[0] +
+          "</b><p id='b'></p><b>" +
+          h[1] +
+          "</b><p id='c'></p>";
+        $("#pv h3").textContent = $("#fn").value;
+        $("#b").textContent = $("#fs").value;
+        $("#c").textContent = s;
+      }
+      function go(v) {
+        view = v;
+        if (location.hash != "#" + v) location.hash = v;
+        paint();
+      }
+      document.addEventListener("click", function (e) {
+        var g = e.target.closest("[data-go]");
+        if (g) go(g.dataset.go);
+      });
+      window.addEventListener("hashchange", function () {
+        var v = location.hash.slice(1);
+        if (names[v]) {
+          view = v;
+          paint();
+        }
+      });
+      $("#lang").onclick = function () {
+        lang = lang == "en" ? "km" : "en";
+        paint();
+      };
+      $("#theme").onclick = function () {
+        var d =
+          R.dataset.theme == "dark" ||
+          (R.dataset.theme != "light" &&
+            matchMedia("(prefers-color-scheme:dark)").matches);
+        R.dataset.theme = d ? "light" : "dark";
+        $("#theme").textContent = d ? "🌙" : "☀️";
+      };
+      ["#fn", "#fs", "#fk"].forEach(function (s) {
+        $(s).addEventListener("input", pv);
+      });
+      $("#dlb").onclick = function () {
+        $("#mod").classList.add("on");
+      };
+      $("#mc").onclick = function () {
+        $("#mod").classList.remove("on");
+      };
+      document.querySelectorAll(".opt").forEach(function (b) {
+        b.onclick = function () {
+          var ok = b.dataset.a == "1";
+          var r = $("#res");
+          r.className = ok ? "ok" : "no";
+          r.textContent = ok
+            ? lang == "en"
+              ? "Correct! 2x = 6, so x = 3."
+              : "ត្រឹមត្រូវ! 2x = 6 ដូច្នេះ x = 3។"
+            : lang == "en"
+              ? "Not quite, try again."
+              : "មិនទាន់ត្រឹមត្រូវ សូមសាកល្បងម្ដងទៀត។";
+        };
+      });
+      function T(a, b) {
+        return lang == "en" ? a : b;
+      }
+      function E(t, c, x) {
+        var e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      }
+      var tm = { tot: 1500, left: 1500, end: 0, run: false, k: "idle", id: 0 },
+        C = 326.7;
+      var msgs = {
+        idle: [
+          "Pick a time and start studying!",
+          "ជ្រើសរើសពេលវេលា ហើយចាប់ផ្តើមរៀន!",
+        ],
+        run: ["Stay focused, you can do it!", "ផ្តោតអារម្មណ៍ អ្នកធ្វើបាន!"],
+        pause: ["Paused", "ផ្អាក"],
+        done: [
+          "Great job! Take a short break 🎉",
+          "ពូកែណាស់! សម្រាកបន្តិចទៅ 🎉",
+        ],
+      };
+      function fmt(s) {
+        s = Math.max(0, Math.ceil(s));
+        return (
+          String(Math.floor(s / 60)).padStart(2, "0") +
+          ":" +
+          String(s % 60).padStart(2, "0")
+        );
+      }
+      function tdraw() {
+        $("#tface").textContent = fmt(tm.left);
+        $("#rf").style.strokeDashoffset =
+          C * (1 - (tm.tot ? tm.left / tm.tot : 0));
+      }
+      function tui() {
+        $("#tmsg").textContent = msgs[tm.k][lang == "en" ? 0 : 1];
+        $("#tgo").textContent = tm.run
+          ? T("Pause", "ផ្អាក")
+          : tm.k == "pause"
+            ? T("Resume", "បន្ត")
+            : T("Start", "ចាប់ផ្តើម");
+      }
+      function tset(m) {
+        m = Math.min(180, Math.max(1, parseInt(m) || 25));
+        clearInterval(tm.id);
+        tm.run = false;
+        tm.tot = tm.left = m * 60;
+        tm.k = "idle";
+        $("#tc").value = m;
+        tdraw();
+        tui();
+      }
+      function chime() {
+        try {
+          var a = new (window.AudioContext || window.webkitAudioContext)();
+          [0, 0.35].forEach(function (d, i) {
+            var o = a.createOscillator(),
+              g = a.createGain();
+            o.frequency.value = i ? 880 : 660;
+            g.gain.value = 0.15;
+            o.connect(g);
+            g.connect(a.destination);
+            o.start(a.currentTime + d);
+            o.stop(a.currentTime + d + 0.25);
+          });
+        } catch (e) {}
+      }
+      function tick() {
+        tm.left = (tm.end - Date.now()) / 1000;
+        if (tm.left <= 0) {
+          tm.left = 0;
+          clearInterval(tm.id);
+          tm.run = false;
+          tm.k = "done";
+          chime();
+        }
+        tdraw();
+        tui();
+      }
+      $("#tgo").onclick = function () {
+        if (tm.run) {
+          clearInterval(tm.id);
+          tm.run = false;
+          tm.k = "pause";
+        } else {
+          if (tm.left <= 0) tset($("#tc").value);
+          tm.end = Date.now() + tm.left * 1000;
+          tm.run = true;
+          tm.k = "run";
+          tm.id = setInterval(tick, 250);
+        }
+        tui();
+      };
+      $("#trs").onclick = function () {
+        tset($("#tc").value);
+      };
+      $("#tc").onchange = function () {
+        tset(this.value);
+      };
+      document.querySelectorAll("[data-m]").forEach(function (b) {
+        b.onclick = function () {
+          tset(b.dataset.m);
+        };
+      });
+      var tagKm = {
+        "Grade 12": "ថ្នាក់ទី១២",
+        Scholarship: "អាហារូបករណ៍",
+        CV: "CV",
+        Jobs: "ការងារ",
+        General: "ទូទៅ",
+      };
+      var posts = [
+        {
+          n: "Sreyleak",
+          g: "Grade 12",
+          t: "2h",
+          x: "Any tips for Physics chapter 3? I keep forgetting the formulas.",
+          l: 4,
+          r: [
+            {
+              n: "Dara",
+              x: "Make a one-page formula sheet and read it every morning.",
+            },
+          ],
+        },
+        {
+          n: "Vuthy",
+          g: "Scholarship",
+          t: "1d",
+          x: "Does anyone know which documents are needed for a Master scholarship?",
+          l: 2,
+          r: [],
+        },
+        {
+          n: "Malis",
+          g: "CV",
+          t: "2d",
+          x: "Fresh graduate here. Should I put a photo on my CV?",
+          l: 6,
+          r: [{ n: "Sokha", x: "Check what the job post asks for." }],
+        },
+      ];
+      function nick() {
+        return $("#cn").value.trim() || T("Guest", "ភ្ញៀវ");
+      }
+      function feed() {
+        var f = $("#feed");
+        f.textContent = "";
+        posts.forEach(function (p) {
+          var c = E("div", "card"),
+            h = E("div", "m", p.n + " · " + p.t + " · ");
+          h.appendChild(E("span", "tag", T(p.g, tagKm[p.g])));
+          c.appendChild(h);
+          c.appendChild(E("p", "", p.x));
+          var a = E("div", "acts"),
+            lk = E("button", "chip", "👍 " + p.l),
+            rp = E("button", "chip", T("Reply", "ឆ្លើយតប")),
+            rt = E(
+              "button",
+              "chip",
+              p.rep
+                ? T("Reported ✓", "បានរាយការណ៍ ✓")
+                : T("Report", "រាយការណ៍"),
+            );
+          lk.onclick = function () {
+            p.liked = !p.liked;
+            p.l += p.liked ? 1 : -1;
+            feed();
+          };
+          rt.onclick = function () {
+            p.rep = true;
+            feed();
+          };
+          rp.onclick = function () {
+            p.open = !p.open;
+            feed();
+          };
+          a.append(lk, rp, rt);
+          c.appendChild(a);
+          p.r.forEach(function (r) {
+            var d = E("div", "rp");
+            d.appendChild(E("b", "", r.n + ": "));
+            d.appendChild(document.createTextNode(r.x));
+            c.appendChild(d);
+          });
+          if (p.open) {
+            var box = E("div", "rbox"),
+              ri = E("input"),
+              sb = E("button", "btn", T("Send", "ផ្ញើ"));
+            ri.maxLength = 200;
+            ri.placeholder = T("Write a reply…", "សរសេរចម្លើយ…");
+            sb.onclick = function () {
+              var v = ri.value.trim();
+              if (v) {
+                p.r.push({ n: nick(), x: v });
+                p.open = false;
+                feed();
+              }
+            };
+            box.append(ri, sb);
+            c.appendChild(box);
+          }
+          f.appendChild(c);
+        });
+      }
+      $("#cp").onclick = function () {
+        var v = $("#cx").value.trim();
+        if (!v) return;
+        posts.unshift({
+          n: nick(),
+          g: $("#cg").value,
+          t: T("just now", "ឥឡូវនេះ"),
+          x: v,
+          l: 0,
+          r: [],
+        });
+        $("#cx").value = "";
+        feed();
+      };
+      function ui() {
+        $("#cn").placeholder = T("Your nickname", "ឈ្មោះហៅក្រៅរបស់អ្នក");
+        $("#cx").placeholder = T(
+          "Write something kind and helpful…",
+          "សរសេរអ្វីមួយដែលសុភាព និងមានប្រយោជន៍…",
+        );
+        document.querySelectorAll("#cg option").forEach(function (o) {
+          o.textContent = T(o.value, tagKm[o.value]);
+        });
+        tui();
+        feed();
+      }
+      tset(25);
+      var h = location.hash.slice(1);
+      if (names[h]) view = h;
+      paint();
+      var seq = [
+          ["#bg", ".g"],
+          ["#bb", ".b"],
+        ],
+        si = 0;
+      function say() {
+        var w = document.querySelector(".who" + seq[si][1]);
+        w.classList.add("talk");
+        setTimeout(function () {
+          w.classList.remove("talk");
+          si = (si + 1) % 2;
+          setTimeout(say, si == 0 ? 3500 : 700);
+        }, 5200);
+      }
+      setTimeout(say, 800);
+    </script>
+  </body>
+</html>
