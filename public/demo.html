@@ -1,69 +1,89 @@
 <!doctype html>
-<html lang="km">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>StudyPath KH – ផ្លូវសិក្សា KH</title>
+    <title>StudyPath KH – Demo</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      if (localStorage.getItem("studypath_logged_in") !== "true") {
+        window.location.href = "auth.html";
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        const user = JSON.parse(
+          localStorage.getItem("studypath_user") || "null",
+        );
+        if (user && user.name) {
+          const nameInput = document.getElementById("cn");
+          if (nameInput) {
+            nameInput.value = user.name;
+            nameInput.dispatchEvent(new Event("input"));
+          }
+        }
+      });
+    </script>
+
     <style>
       :root {
-        --bg: #f6f2ea;
-        --win: #fbf9f5;
-        --card: #f3eee4;
-        --ink: #3f3832;
-        --line: #dfd6c7;
-        --btn: #d9e6e8;
-        --btn-hover: #c6d9dc;
-        --peach: #f5dcd4;
-        --sky: #c8d6ea;
-        --sand: #e8dec8;
-        --accent: #c96a74;
-        --muted: #7c7268;
-        --glass: rgba(251, 249, 245, 0.92);
-        --shadow: 0 8px 24px rgba(63, 56, 50, 0.06);
+        --bg: #f7dde1;
+        --win: #fbf8e3;
+        --card: #f1eef7;
+        --panel: #fbf8e3;
+        --side: #f1eef7;
+        --ground: #c9dc9e;
+        --ink: #2a2a2a;
+        --muted: #6b6b6b;
+        --line: rgba(139, 122, 168, 0.22);
+        --btn: #c9dc9e;
+        --accent: #8b7aa8;
+        --dk: #8b7aa8;
+        --sage: #c9dc9e;
+        --soft-border: rgba(139, 122, 168, 0.22);
+        --r1: #8b7aa8;
         box-sizing: border-box;
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #262229;
-          --win: #302b34;
-          --card: #39333e;
-          --ink: #f3ece7;
-          --line: #49424f;
-          --btn: #495a5c;
-          --btn-hover: #566b6d;
-          --peach: #5c4344;
-          --sky: #424e63;
-          --sand: #4a4339;
-          --accent: #e58e98;
-          --muted: #b7aeb8;
-          --glass: rgba(48, 43, 52, 0.92);
-          --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+          --bg: #2d2433;
+          --win: #3b3341;
+          --card: #443a4b;
+          --panel: #3b3341;
+          --side: #32293b;
+          --ground: #46562f;
+          --ink: #f3ecf0;
+          --muted: #b9aeb8;
+          --line: rgba(243, 236, 240, 0.14);
+          --btn: #5d7340;
+          --sage: #5d7340;
+          --accent: #a592c4;
+          --dk: #8b7aa8;
+          --soft-border: rgba(243, 236, 240, 0.14);
         }
       }
       :root[data-theme="dark"] {
-        --bg: #262229;
-        --win: #302b34;
-        --card: #39333e;
-        --ink: #f3ece7;
-        --line: #49424f;
-        --btn: #495a5c;
-        --btn-hover: #566b6d;
-        --peach: #5c4344;
-        --sky: #424e63;
-        --sand: #4a4339;
-        --accent: #e58e98;
-        --muted: #b7aeb8;
-        --glass: rgba(48, 43, 52, 0.92);
-        --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        --bg: #2d2433;
+        --win: #3b3341;
+        --card: #443a4b;
+        --panel: #3b3341;
+        --side: #32293b;
+        --ground: #46562f;
+        --ink: #f3ecf0;
+        --muted: #b9aeb8;
+        --line: rgba(243, 236, 240, 0.14);
+        --btn: #5d7340;
+        --sage: #5d7340;
+        --accent: #a592c4;
+        --dk: #8b7aa8;
+        --soft-border: rgba(243, 236, 240, 0.14);
       }
       html {
         scroll-padding-top: env(safe-area-inset-top, 0px);
@@ -76,16 +96,13 @@
         min-height: 100vh;
         background: var(--bg);
         color: var(--ink);
-        font-family: Quicksand, "Noto Sans Khmer", system-ui, sans-serif;
+        font-family: "Quicksand", "Noto Sans Khmer", system-ui, sans-serif;
         font-size: 16px;
         line-height: 1.55;
-        transition:
-          background-color 0.25s ease,
-          color 0.25s ease;
       }
       :lang(km),
       .km {
-        font-family: "Noto Sans Khmer", Quicksand, sans-serif;
+        font-family: "Noto Sans Khmer", "Quicksand", sans-serif;
         line-height: 1.8;
       }
       body::before {
@@ -97,44 +114,20 @@
         z-index: 10;
       }
       .top {
-        position: sticky;
-        top: 0;
-        z-index: 9;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 10px;
-        padding: 12px 18px;
-        background: var(--glass);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-      }
-      .top .brand-wrap {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
+        padding: 12px 16px;
       }
       .top b {
         font-size: 18px;
-        letter-spacing: -0.01em;
-      }
-      .user-pill {
-        font-size: 12px;
-        font-weight: 600;
-        padding: 3px 11px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: var(--peach);
       }
       .top .r {
         display: flex;
         gap: 8px;
-        align-items: center;
       }
       .chip {
-        border: 1px solid var(--line);
-        background: var(--win);
+        background: #ffffff;
         color: var(--ink);
         border-radius: 999px;
         padding: 6px 14px;
@@ -142,65 +135,28 @@
         font-size: 14px;
         font-weight: 600;
         cursor: pointer;
-        min-height: 38px;
-        box-shadow: 0 2px 8px rgba(63, 56, 50, 0.04);
+        min-height: 40px;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.05);
         transition:
           transform 0.15s ease,
-          background-color 0.15s ease;
+          background 0.2s ease;
       }
       .chip:hover {
-        background: var(--btn);
+        background: var(--sage);
         transform: translateY(-1px);
-      }
-      .chip.active {
-        background: var(--sky);
-      }
-
-      /* Login Gate Screen */
-      .auth-screen {
-        display: none;
-        max-width: 440px;
-        margin: 28px auto 210px;
-        padding: 0 16px;
-        position: relative;
-        z-index: 4;
-      }
-      .auth-screen.on {
-        display: block;
-        animation: fadeIn 0.25s ease;
-      }
-      .auth-body {
-        padding: 24px 22px 26px;
-      }
-      .auth-err {
-        color: var(--accent);
-        font-size: 14px;
-        font-weight: 700;
-        margin-top: 8px;
-        min-height: 20px;
-      }
-
-      /* Main App Layout */
-      .app-screen {
-        display: none;
-      }
-      .app-screen.on {
-        display: block;
       }
       .stage {
         display: grid;
-        grid-template-columns: 235px 1fr;
-        gap: 24px;
+        grid-template-columns: 230px 1fr;
+        gap: 28px;
         max-width: 1100px;
         margin: 0 auto;
-        padding: 18px 24px 230px;
-        position: relative;
-        z-index: 4;
+        padding: 8px 24px 220px;
       }
       .icons {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 14px 10px;
+        gap: 18px 10px;
         align-content: start;
       }
       .ic {
@@ -209,152 +165,71 @@
         border: 0;
         color: var(--ink);
         font: inherit;
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 14px;
         cursor: pointer;
         text-align: center;
         padding: 4px;
-        transition: transform 0.15s ease;
-      }
-      .ic:hover {
-        transform: translateY(-2px);
       }
       .ic span.e {
         display: grid;
         place-items: center;
         width: 54px;
         height: 54px;
-        margin: 0 auto 5px;
-        border-radius: 16px;
+        margin: 0 auto 2px;
+        border-radius: 50%;
         background: var(--win);
-        border: 1px solid var(--line);
-        font-size: 24px;
-        box-shadow: var(--shadow);
-        transition:
-          background-color 0.15s ease,
-          transform 0.15s ease;
-      }
-      .ic:nth-child(4n + 1) span.e {
-        background: var(--sand);
-      }
-      .ic:nth-child(4n + 2) span.e {
-        background: var(--sky);
-      }
-      .ic:nth-child(4n + 3) span.e {
-        background: var(--btn);
-      }
-      .ic:nth-child(4n + 4) span.e {
-        background: var(--peach);
+        font-size: 26px;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.06);
       }
       .ic[aria-current="true"] span.e {
-        transform: scale(1.06);
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
+        background: var(--sage);
       }
-      .ic[aria-current="true"] span.t {
-        font-weight: 700;
-        color: var(--accent);
-      }
-
       .win {
         background: var(--win);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        box-shadow: var(--shadow);
+        border-radius: 24px;
+        box-shadow: 0 12px 32px rgba(42, 42, 42, 0.06);
         min-height: 380px;
-        overflow: hidden;
       }
       .bar {
         display: flex;
         align-items: center;
-        gap: 7px;
-        padding: 11px 16px;
-        border-bottom: 1px solid var(--line);
-        background: var(--card);
+        gap: 6px;
+        padding: 10px 14px;
       }
       .bar i {
-        width: 10px;
-        height: 10px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
-        border: 1px solid rgba(63, 56, 50, 0.2);
       }
       .bar i:nth-child(1) {
-        background: #ebb0a8;
+        background: #ef6b6b;
       }
       .bar i:nth-child(2) {
-        background: #eed593;
+        background: #f4c84a;
       }
       .bar i:nth-child(3) {
-        background: #b7d2b5;
+        background: #8fbf7a;
       }
       .bar em {
         margin-left: auto;
         font-style: normal;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--muted);
+        font-size: 14px;
       }
-
       .pane {
         display: none;
-        padding: 24px 22px 28px;
-        animation: fadeIn 0.2s ease;
+        padding: 22px 20px 26px;
       }
       .pane.on {
         display: block;
       }
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(4px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .sub-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 16px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid var(--line);
-      }
-      .back-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        border: 1px solid var(--line);
-        background: var(--peach);
-        color: var(--ink);
-        border-radius: 999px;
-        padding: 6px 14px;
-        font: inherit;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        min-height: 36px;
-        box-shadow: 0 2px 6px rgba(63, 56, 50, 0.05);
-        transition:
-          transform 0.12s ease,
-          background-color 0.15s ease;
-      }
-      .back-btn:hover {
-        background: var(--btn);
-        transform: translateY(-1px);
-      }
-
       h1 {
-        font-size: 27px;
-        line-height: 1.3;
+        font-size: 28px;
+        line-height: 1.25;
         margin: 6px 0;
       }
       h2 {
-        font-size: 20px;
-        margin: 0;
+        font-size: 21px;
+        margin: 0 0 8px;
       }
       p {
         margin: 6px 0;
@@ -365,38 +240,31 @@
       }
       .btn {
         display: inline-block;
-        border: 1px solid var(--line);
-        background: var(--btn);
+        background: var(--sage);
         color: var(--ink);
-        border-radius: 12px;
+        border-radius: 999px;
         padding: 10px 18px;
         font: inherit;
         font-weight: 700;
         font-size: 15px;
         cursor: pointer;
-        min-height: 42px;
+        min-height: 44px;
         margin: 6px 8px 0 0;
-        box-shadow: 0 3px 10px rgba(63, 56, 50, 0.06);
+        box-shadow: 0 6px 16px rgba(154, 179, 102, 0.28);
         transition:
-          transform 0.12s ease,
-          background-color 0.15s ease;
+          transform 0.15s ease,
+          background 0.2s ease;
       }
       .btn:hover {
-        background: var(--btn-hover);
+        background: #bdd48b;
         transform: translateY(-1px);
       }
-      .btn:active {
-        transform: translateY(1px);
-      }
       .btn.alt {
-        background: var(--peach);
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.05);
       }
       .btn.alt:hover {
-        background: var(--sand);
-      }
-      .btn.full {
-        width: 100%;
-        margin-right: 0;
+        background: var(--sage);
       }
       .center {
         text-align: center;
@@ -404,76 +272,56 @@
       label {
         display: block;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 700;
         margin-top: 10px;
-        margin-bottom: 4px;
       }
-      input,
-      select,
-      textarea {
+      input {
         width: 100%;
-        border: 1px solid var(--line);
-        background: var(--card);
+        background: #ffffff;
         color: var(--ink);
-        border-radius: 12px;
-        padding: 10px 12px;
+        border-radius: 14px;
+        padding: 10px 14px;
         font: inherit;
-        font-size: 15px;
-      }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: 2px solid var(--sky);
-        outline-offset: 1px;
+        font-size: 16px;
+        min-height: 44px;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.04);
       }
       .card {
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 15px;
-        margin: 12px 0;
         background: var(--card);
-        box-shadow: 0 4px 14px rgba(63, 56, 50, 0.04);
+        border-radius: 20px;
+        padding: 14px;
+        margin: 10px 0;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
       }
       .card b {
         display: block;
-        margin-bottom: 4px;
       }
       .tag {
         display: inline-block;
         font-size: 12px;
-        font-weight: 600;
-        border: 1px solid var(--line);
+        font-weight: 700;
+        background: #ffffff;
         border-radius: 999px;
         padding: 2px 10px;
-        margin: 4px 4px 2px 0;
-        background: var(--win);
+        margin-right: 4px;
+        box-shadow: 0 2px 6px rgba(42, 42, 42, 0.04);
       }
       .dl {
         color: var(--accent);
         font-weight: 700;
       }
       .cvp {
-        background: #fffdf9;
-        color: #3f3832;
-        border: 1px solid var(--line);
-        border-radius: 14px;
+        background: #ffffff;
+        color: #2a2a2a;
+        border-radius: 18px;
         padding: 16px;
-        margin-top: 14px;
+        margin-top: 12px;
         font-size: 14px;
-        box-shadow: var(--shadow);
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
       }
       .cvp h3 {
-        margin: 0 0 4px;
-        font-size: 19px;
-      }
-      .cvp .cv-sec {
-        margin-top: 10px;
-        font-weight: 700;
-        border-bottom: 1px solid #e6dfd3;
-        padding-bottom: 2px;
-      }
-      .cvp p {
-        margin: 4px 0 0;
+        margin: 0;
+        font-size: 18px;
       }
       .opt {
         display: block;
@@ -482,24 +330,20 @@
         margin: 6px 0;
       }
       .ok {
-        color: #3f7d58;
+        color: #2e7d5b;
         font-weight: 700;
-        margin-top: 8px;
       }
       .no {
-        color: var(--accent);
+        color: #c4546b;
         font-weight: 700;
-        margin-top: 8px;
       }
-
       .modal {
         position: fixed;
         inset: 0;
-        background: rgba(63, 56, 50, 0.35);
-        backdrop-filter: blur(4px);
+        background: rgba(42, 42, 42, 0.45);
         display: none;
         place-items: center;
-        z-index: 25;
+        z-index: 20;
         padding: 16px;
       }
       .modal.on {
@@ -515,34 +359,37 @@
       .qr {
         width: 170px;
         height: 170px;
-        margin: 12px auto;
-        border: 1.5px dashed var(--line);
-        border-radius: 14px;
+        margin: 10px auto;
+        border-radius: 18px;
         background: var(--card);
         display: grid;
         place-items: center;
         font-size: 13px;
         color: var(--muted);
-        padding: 10px;
       }
-
-      /* Single Alternating Character Slot (Same Spot on Left for Girl & Man) */
+      .ground {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 70px;
+        background: var(--ground);
+        z-index: 1;
+        pointer-events: none;
+      }
       .duo {
         position: fixed;
-        left: 22px;
-        bottom: 18px;
-        z-index: 14;
+        left: 10px;
+        bottom: 46px;
+        z-index: 3;
+        display: flex;
+        gap: 70px;
         pointer-events: none;
         color: var(--ink);
       }
       .who {
-        display: none;
         position: relative;
         width: 96px;
-      }
-      .who.talk {
-        display: block;
-        animation: fadeIn 0.25s ease;
       }
       .fig {
         width: 96px;
@@ -551,7 +398,6 @@
         stroke: var(--ink);
         stroke-width: 4.5;
         overflow: visible;
-        filter: drop-shadow(0 6px 12px rgba(63, 56, 50, 0.16));
       }
       .fig .armL,
       .fig .armR {
@@ -591,33 +437,30 @@
         position: absolute;
         bottom: 100%;
         margin-bottom: 8px;
-        left: 0;
-        width: min(235px, 64vw);
-        background: var(--glass);
-        backdrop-filter: blur(8px);
+        left: -4px;
+        width: min(230px, 62vw);
+        background: var(--win);
         color: var(--ink);
-        border: 1px solid var(--line);
         border-radius: 16px;
-        padding: 9px 13px;
+        padding: 8px 12px;
         font-size: 14px;
         line-height: 1.5;
-        box-shadow: var(--shadow);
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+        transition: 0.25s;
+        box-shadow: 0 6px 18px rgba(42, 42, 42, 0.08);
       }
-      .bubble::after {
-        content: "";
-        position: absolute;
-        top: 100%;
-        left: 38px;
-        border: 7px solid transparent;
-        border-top-color: var(--line);
+      .who.b .bubble {
+        left: -60px;
+      }
+      .who.talk .bubble {
+        opacity: 1;
+        transform: none;
       }
       @media (prefers-reduced-motion: reduce) {
         .who.talk .armR,
         .who.talk .armL,
-        .who.talk .fig,
-        .who.talk,
-        .pane,
-        .auth-screen {
+        .who.talk .fig {
           animation: none;
         }
       }
@@ -628,50 +471,34 @@
         width: 100%;
         text-align: left;
         background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 11px 14px;
-        margin: 8px 0;
+        border-radius: 16px;
+        padding: 8px 12px;
+        margin: 7px 0;
         color: var(--ink);
         font: inherit;
         font-size: 15px;
-        font-weight: 600;
         cursor: pointer;
         min-height: 46px;
-        box-shadow: 0 2px 8px rgba(63, 56, 50, 0.04);
-        transition:
-          transform 0.12s ease,
-          background-color 0.15s ease;
-      }
-      .feat:nth-child(4n + 1) span:first-child {
-        background: var(--sand);
-      }
-      .feat:nth-child(4n + 2) span:first-child {
-        background: var(--sky);
-      }
-      .feat:nth-child(4n + 3) span:first-child {
-        background: var(--btn);
-      }
-      .feat:nth-child(4n + 4) span:first-child {
-        background: var(--peach);
-      }
-      .feat span:first-child {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        flex-shrink: 0;
       }
       .feat:hover {
-        background: var(--btn);
-        transform: translateX(3px);
+        background: var(--sage);
+      }
+      select,
+      textarea {
+        width: 100%;
+        background: #ffffff;
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 16px;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.04);
       }
       .ring {
         position: relative;
         width: 170px;
         height: 170px;
-        margin: 10px auto;
+        margin: 8px auto;
       }
       .ring svg {
         width: 100%;
@@ -683,13 +510,12 @@
         stroke-width: 10;
       }
       .rb {
-        stroke: var(--sand);
+        stroke: var(--sage);
       }
       .rf {
         stroke: var(--accent);
         stroke-linecap: round;
         stroke-dasharray: 326.7;
-        stroke-dashoffset: 0;
         transition: stroke-dashoffset 0.25s linear;
       }
       .tt {
@@ -700,7 +526,7 @@
         text-align: center;
       }
       .tt span {
-        font-size: 32px;
+        font-size: 34px;
         font-weight: 700;
       }
       .tt b {
@@ -712,21 +538,21 @@
         gap: 8px;
         justify-content: center;
         align-items: center;
-        margin: 8px 0;
+        margin: 6px 0;
       }
-      .post-item {
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 12px 14px;
-        margin-top: 10px;
-        background: var(--card);
-      }
-      .post-meta {
+      .acts {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 4px;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .rp {
+        font-size: 14px;
+        margin: 6px 0 0 10px;
+        padding-left: 10px;
+        border-left: 3px solid var(--sage);
+      }
+      .rbox {
+        margin-top: 8px;
       }
       @media (min-width: 1000px) {
         .win {
@@ -737,29 +563,33 @@
         }
         .duo {
           left: 28px;
-          bottom: 24px;
+          bottom: 56px;
+          gap: 120px;
         }
         .who,
         .fig {
-          width: 124px;
+          width: 130px;
         }
         .bubble {
           width: 270px;
-          font-size: 14px;
+          font-size: 15px;
         }
-        .bubble::after {
-          left: 48px;
+        .who.b .bubble {
+          left: -80px;
+        }
+        .ground {
+          height: 80px;
         }
       }
       @media (max-width: 760px) {
         .stage {
           grid-template-columns: 1fr;
           gap: 14px;
-          padding: 10px 12px 210px;
+          padding: 4px 12px 210px;
         }
         .icons {
           grid-template-columns: repeat(4, 1fr);
-          gap: 8px 4px;
+          gap: 8px 2px;
         }
         .ic {
           font-size: 11px;
@@ -768,8 +598,7 @@
         .ic span.e {
           width: 44px;
           height: 44px;
-          font-size: 20px;
-          border-radius: 13px;
+          font-size: 21px;
         }
         .win {
           min-height: 300px;
@@ -784,256 +613,1103 @@
           padding: 10px 12px;
         }
         .duo {
-          left: 14px;
-          bottom: 16px;
+          left: 6px;
+          gap: 46px;
+          bottom: 42px;
         }
         .who,
         .fig {
-          width: 72px;
+          width: 70px;
         }
         .bubble {
           font-size: 13px;
           width: min(215px, 66vw);
         }
-        .bubble::after {
-          left: 30px;
+        .who.b .bubble {
+          left: -50px;
+        }
+        .ground {
+          height: 56px;
         }
         .btn {
           width: 100%;
           margin-right: 0;
         }
-        .back-btn {
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .back {
+        margin-bottom: 10px;
+      }
+      body:not([data-v="home"]) .icons {
+        display: none;
+      }
+      body:not([data-v="home"]) .stage {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+      }
+      body[data-v="login"] .stage {
+        max-width: 480px;
+      }
+      body:not([data-v="home"]):not([data-v="login"]) .duo {
+        display: none;
+      }
+      @media (min-width: 761px) and (max-height: 760px) {
+        .duo {
+          display: none;
+        }
+      }
+      body:not([data-v="login"]) {
+        background: var(--bg);
+      }
+      body:not([data-v="login"])::before {
+        background: var(--bg);
+      }
+      #app {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .shell {
+        background: var(--panel);
+        border-radius: 28px;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        overflow: hidden;
+        min-height: calc(100vh - 32px);
+        box-shadow: 0 20px 50px rgba(42, 42, 42, 0.08);
+      }
+      .side {
+        background: var(--side);
+        padding: 18px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 20px;
+        padding: 4px 10px 10px;
+      }
+      .me {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px 14px;
+      }
+      .me small {
+        display: block;
+        color: var(--muted);
+      }
+      .av,
+      .av2 {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        flex: none;
+        box-shadow: 0 6px 16px rgba(139, 122, 168, 0.28);
+      }
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex: 1;
+      }
+      .nv {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 14px;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+        text-align: left;
+        min-height: 44px;
+        transition: background 0.15s ease;
+      }
+      .nv:hover,
+      .nv[aria-current="true"] {
+        background: var(--panel);
+      }
+      .nv[aria-current="true"] {
+        font-weight: 700;
+      }
+      .main {
+        padding: 18px 22px 30px;
+        min-width: 0;
+      }
+      .hd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .hello {
+        font-weight: 700;
+        font-size: 22px;
+        flex: 1 1 200px;
+      }
+      html:not(:lang(km)) .hello {
+        text-transform: uppercase;
+      }
+      .srch {
+        flex: 1 1 160px;
+      }
+      .srch input {
+        border-radius: 999px;
+        border: 0;
+        background: var(--card);
+      }
+      .chip {
+        position: relative;
+      }
+      .bell {
+        position: relative;
+      }
+      .dot {
+        position: absolute;
+        top: 5px;
+        right: 6px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #2e7d5b;
+      }
+      .np {
+        position: absolute;
+        right: 0;
+        top: 46px;
+        width: 270px;
+        background: var(--panel);
+        border-radius: 18px;
+        padding: 12px;
+        z-index: 30;
+        display: none;
+        box-shadow: 0 10px 28px rgba(42, 42, 42, 0.12);
+      }
+      .np.on {
+        display: block;
+      }
+      .np p {
+        margin: 6px 0;
+        font-size: 14px;
+      }
+      .main .pane {
+        max-width: 760px;
+        padding: 6px 4px 20px;
+      }
+      .main #home {
+        max-width: none;
+      }
+      .dg {
+        display: grid;
+        grid-template-columns: 1fr 1fr 220px;
+        gap: 14px;
+        align-items: start;
+      }
+      .cd {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 16px;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
+      }
+      .fr {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .ev {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .rings {
+        grid-column: 3;
+        grid-row: 1 / span 3;
+      }
+      .sch {
+        grid-column: 1 / span 2;
+        grid-row: 2;
+      }
+      .pend {
+        grid-column: 1 / span 2;
+        grid-row: 3;
+      }
+      .rcard {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 20px;
+        padding: 14px;
+        text-align: center;
+        margin-bottom: 12px;
+        box-shadow: 0 6px 16px rgba(139, 122, 168, 0.24);
+      }
+      .rg {
+        width: 104px;
+        height: 104px;
+      }
+      .rg circle {
+        fill: none;
+        stroke-width: 9;
+        stroke-linecap: round;
+      }
+      .rt {
+        stroke: rgba(255, 255, 255, 0.25);
+      }
+      .rv {
+        stroke-dasharray: 238.76;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dashoffset 0.4s;
+      }
+      .rg text {
+        fill: #fff;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .more {
+        background: none;
+        border: 0;
+        color: var(--ink);
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 6px;
+        min-height: 40px;
+      }
+      .frd,
+      .pd,
+      .evi {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 8px 12px;
+        margin: 8px 0;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.03);
+      }
+      .frd div,
+      .pd div,
+      .evi div {
+        flex: 1;
+        min-width: 0;
+      }
+      .frd small,
+      .pd small,
+      .evi small {
+        display: block;
+        color: var(--muted);
+      }
+      .av2 {
+        width: 36px;
+        height: 36px;
+      }
+      .add {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .add input {
+        flex: 1;
+        min-width: 0;
+        min-height: 40px;
+        padding: 6px 12px;
+      }
+      .add input[type="date"] {
+        flex: 0 0 150px;
+      }
+      .add input#at {
+        flex: 1 1 150px;
+      }
+      .add select {
+        width: auto;
+        min-height: 40px;
+        padding: 6px 12px;
+      }
+      .schg {
+        display: grid;
+        grid-template-columns: minmax(220px, 300px) 1fr;
+        gap: 16px;
+        margin-top: 8px;
+      }
+      .ch {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .cg {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+        text-align: center;
+      }
+      .wd {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dy {
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+        border-radius: 50%;
+        aspect-ratio: 1;
+        min-height: 32px;
+        cursor: pointer;
+        position: relative;
+      }
+      .dy.td {
+        outline: 2px solid var(--accent);
+      }
+      .dy.sl {
+        background: var(--accent);
+        color: #fff;
+      }
+      .dy.hs::after {
+        content: "";
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        margin-left: -2.5px;
+        border-radius: 50%;
+        background: var(--r1);
+      }
+      .tk {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .tk span {
+        flex: 1;
+      }
+      .dn {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      @media (max-width: 1099px) {
+        .dg {
+          grid-template-columns: 1fr 1fr;
+        }
+        .fr,
+        .ev,
+        .sch,
+        .pend,
+        .rings {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        .sch,
+        .pend,
+        .rings {
+          grid-column: 1/-1;
+        }
+        .rings {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 10px;
+          order: -1;
+        }
+        .rcard {
+          margin: 0;
+          padding: 10px;
+        }
+        .more {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 760px) {
+        #app {
+          padding: 8px;
+        }
+        .shell {
+          grid-template-columns: 1fr;
+          border-radius: 20px;
+        }
+        .side {
+          flex-direction: row;
+          overflow-x: auto;
+          padding: 8px;
+          gap: 2px;
+        }
+        .brand,
+        .me {
+          display: none;
+        }
+        .nav {
+          flex-direction: row;
+          flex: none;
+        }
+        .nv {
+          flex-direction: column;
+          gap: 2px;
+          width: auto;
+          flex: 0 0 auto;
+          font-size: 11px;
           padding: 6px 10px;
-          font-size: 12px;
+          min-height: 56px;
+          text-align: center;
+        }
+        .main {
+          padding: 12px 12px 24px;
+        }
+        .dg {
+          grid-template-columns: 1fr;
+        }
+        .fr,
+        .ev {
+          grid-column: 1/-1;
+        }
+        .rg {
+          width: 76px;
+          height: 76px;
+        }
+        .rg text {
+          font-size: 20px;
+        }
+        .schg {
+          grid-template-columns: 1fr;
+        }
+        .hello {
+          font-size: 18px;
+        }
+      }
+
+      .chip,
+      .btn,
+      input,
+      select,
+      textarea,
+      .card,
+      .tag,
+      .win,
+      .np,
+      .feat,
+      .qr,
+      .bubble,
+      .ic span.e {
+        border: 0 !important;
+      }
+      .bar,
+      .ground {
+        border: 0 !important;
+      }
+
+      /* CV Format Picker, Template Images & Live Preview Styles */
+      .cv-picker {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 12px 0 14px;
+      }
+      @media (max-width: 760px) {
+        .cv-picker {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cv-choice {
+        background: #ffffff;
+        color: var(--ink);
+        border: 0;
+        outline: none;
+        border-radius: 18px;
+        padding: 12px 14px;
+        text-align: left;
+        cursor: pointer;
+        font: inherit;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
+        transition:
+          transform 0.15s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .cv-choice:hover {
+        transform: translateY(-1px);
+        background: var(--card);
+      }
+      .cv-choice.active {
+        background: var(--sage);
+        color: #232323;
+        box-shadow: 0 8px 20px rgba(139, 122, 168, 0.22);
+      }
+      .cv-choice b {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .cv-choice small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .cv-choice.active small {
+        color: #2a2a2a;
+      }
+      .cv-thumb-img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        display: block;
+        background: #ffffff;
+      }
+      .cv-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 760px) {
+        .cv-grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cv-photo-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--card);
+        border-radius: 18px;
+        padding: 12px 14px;
+        margin: 10px 0 4px;
+      }
+      .cv-avatar-thumb {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        object-fit: cover;
+        background: #ffffff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: var(--accent);
+        flex: none;
+      }
+      .cv-sheet {
+        background: #ffffff;
+        color: #2a2a2a;
+        border-radius: 20px;
+        padding: 18px;
+      }
+      .cv-sheet h4 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .cv-sheet p {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .cv-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .cv-pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #f1eef7;
+        color: #2a2a2a;
+      }
+      .cv-skin-poster .cv-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        background: #f7dde1;
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .cv-skin-poster .cv-pic {
+        width: 80px;
+        height: 92px;
+        border-radius: 14px;
+        object-fit: cover;
+        background: #ffffff;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #8b7aa8;
+      }
+      .cv-skin-poster .cv-cols {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .cv-skin-poster .cv-box {
+        background: #fbf8e3;
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .cv-skin-poster .cv-box h4 {
+        color: #8b7aa8;
+      }
+      .cv-skin-green .cv-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        background: rgba(201, 220, 158, 0.35);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .cv-skin-green .cv-pic {
+        width: 80px;
+        height: 90px;
+        border-radius: 16px;
+        object-fit: cover;
+        background: #ffffff;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #2e7d5b;
+      }
+      .cv-skin-green .cv-cols {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .cv-skin-green .cv-box {
+        background: #f1eef7;
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .cv-skin-green .cv-box h4 {
+        color: #2e7d5b;
+      }
+      .cv-skin-cards .cv-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        background: #f1eef7;
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .cv-skin-cards .cv-pic {
+        width: 80px;
+        height: 92px;
+        border-radius: 16px;
+        object-fit: cover;
+        background: #ffffff;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #8b7aa8;
+      }
+      .cv-skin-cards .cv-badge {
+        display: inline-block;
+        margin-top: 6px;
+        background: #ffffff;
+        color: #8b7aa8;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .cv-skin-cards .cv-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .cv-skin-cards .cv-box {
+        background: #f1eef7;
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .cv-skin-cards .cv-box h4 {
+        color: #8b7aa8;
+      }
+      @media (max-width: 760px) {
+        .cv-skin-poster .cv-cols,
+        .cv-skin-green .cv-cols,
+        .cv-skin-cards .cv-cols {
+          grid-template-columns: 1fr;
         }
       }
     </style>
   </head>
   <body>
-    <div class="top">
-      <div class="brand-wrap">
-        <b data-en="StudyPath KH" data-km="ផ្លូវសិក្សា KH"></b>
-        <span class="m" data-en="(demo)" data-km="(គំរូ)"></span>
-        <span class="user-pill" id="user-badge" style="display: none"></span>
-      </div>
-      <div class="r">
-        <button
-          class="chip"
-          id="logout-btn"
-          style="display: none"
-          data-en="Logout"
-          data-km="ចាកចេញ"
-        ></button>
-        <button class="chip" id="lang" aria-label="Language">EN</button>
-        <button class="chip" id="theme" aria-label="Theme">🌙</button>
-      </div>
-    </div>
-
-    <!-- Step 1: Homage / Login Screen -->
-    <section class="auth-screen on" id="auth-view" aria-label="Login">
-      <div class="win">
-        <div class="bar">
-          <i></i><i></i><i></i>
-          <em data-en="login." data-km="ចូលគណនី"></em>
-        </div>
-        <div class="auth-body">
-          <h1
-            class="center"
-            data-en="Welcome to StudyPath KH"
-            data-km="សូមស្វាគមន៍មកកាន់ ផ្លូវសិក្សា KH"
-          ></h1>
-          <p
-            class="m center"
-            data-en="Sign in with your email and password to open your study & career helper."
-            data-km="បញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់ ដើម្បីចូលប្រើជំនួយការសិក្សា និងការងារ។"
-          ></p>
-
-          <form id="login-form">
-            <label
-              for="login-email"
-              data-en="Email"
-              data-km="អ៊ីមែល (Email)"
-            ></label>
-            <input
-              id="login-email"
-              type="email"
-              placeholder="student@studypath.kh"
-              autocomplete="email"
-              required
-            />
-
-            <label
-              for="login-pass"
-              data-en="Password"
-              data-km="ពាក្យសម្ងាត់ (Password)"
-            ></label>
-            <input
-              id="login-pass"
-              type="password"
-              placeholder="••••••••"
-              autocomplete="current-password"
-              required
-            />
-
-            <p class="auth-err" id="login-err" role="alert"></p>
-
-            <button
-              type="submit"
-              class="btn full"
-              id="login-submit"
-              data-en="Login"
-              data-km="ចូលគណនី (Login)"
-            ></button>
-          </form>
-
-          <p class="center" style="margin-top: 10px">
-            <button
-              type="button"
-              class="chip"
-              id="demo-fill"
-              data-en="Fill sample account"
-              data-km="បំពេញគណនីគំរូ"
-            ></button>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 2 & 3: Main Workspace (Home + Sub-pages with Back to Home) -->
-    <div class="app-screen" id="app-view">
-      <main class="stage">
-        <nav class="icons" aria-label="Menu">
-          <button class="ic" data-go="home">
-            <span class="e">🏠</span>
-            <span class="t" data-en="home" data-km="ទំព័រដើម"></span>
-          </button>
-          <button class="ic" data-go="cv">
-            <span class="e">📄</span>
-            <span class="t" data-en="make CV" data-km="បង្កើត CV"></span>
-          </button>
-          <button class="ic" data-go="grade12">
-            <span class="e">🎓</span>
-            <span class="t" data-en="grade 12" data-km="ថ្នាក់ទី១២"></span>
-          </button>
-          <button class="ic" data-go="timer">
-            <span class="e">⏰</span>
-            <span class="t" data-en="study timer" data-km="ម៉ោងសិក្សា"></span>
-          </button>
-          <button class="ic" data-go="jobs">
-            <span class="e">💼</span>
-            <span class="t" data-en="job hub" data-km="ការងារ"></span>
-          </button>
-          <button class="ic" data-go="scholarships">
-            <span class="e">🏆</span>
-            <span class="t" data-en="scholarships" data-km="អាហារូបករណ៍"></span>
-          </button>
-          <button class="ic" data-go="community">
-            <span class="e">👥</span>
-            <span class="t" data-en="community" data-km="សហគមន៍"></span>
-          </button>
-          <button class="ic" data-go="contact">
-            <span class="e">💬</span>
-            <span class="t" data-en="contact" data-km="ទំនាក់ទំនង"></span>
-          </button>
-        </nav>
-
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><em id="ttl"></em></div>
-
-          <!-- Home Page after Login -->
+    <div id="app">
+      <div class="shell">
+        <aside class="side">
+          <div
+            class="brand"
+            data-en="StudyPath KH"
+            data-km="ផ្លូវសិក្សា KH"
+          ></div>
+          <a
+            class="me"
+            href="profile.html"
+            title="Open Profile"
+            style="text-decoration: none; color: inherit; cursor: pointer"
+          >
+            <div class="av" id="av"></div>
+            <div>
+              <b id="sn"></b
+              ><small id="srole" data-en="Student" data-km="និស្សិត"></small>
+            </div>
+          </a>
+          <nav class="nav" aria-label="Menu">
+            <button class="nv" data-go="home">
+              <span class="e">🏠</span
+              ><span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
+            <button class="nv" data-go="cv">
+              <span class="e">📄</span
+              ><span data-en="Make CV" data-km="បង្កើត CV"></span>
+            </button>
+            <button class="nv" data-go="grade12">
+              <span class="e">🎓</span
+              ><span data-en="Grade 12" data-km="ថ្នាក់ទី១២"></span>
+            </button>
+            <button class="nv" data-go="jobs">
+              <span class="e">💼</span
+              ><span data-en="Job Hub" data-km="ការងារ"></span>
+            </button>
+            <button class="nv" data-go="scholarships">
+              <span class="e">🏆</span
+              ><span data-en="Scholarships" data-km="អាហារូបករណ៍"></span>
+            </button>
+            <button class="nv" data-go="community">
+              <span class="e">👥</span
+              ><span data-en="Community" data-km="សហគមន៍"></span>
+            </button>
+            <button class="nv" data-go="contact">
+              <span class="e">💬</span
+              ><span data-en="Contact" data-km="ទំនាក់ទំនង"></span>
+            </button>
+          </nav>
+        </aside>
+        <div class="main">
+          <header class="hd">
+            <div class="hello" id="hello"></div>
+            <div class="srch">
+              <input id="q" type="search" aria-label="Search" />
+            </div>
+            <div class="bell">
+              <button class="chip" id="bl" aria-label="Notifications">
+                🔔<i class="dot"></i>
+              </button>
+              <div class="np" id="np"></div>
+            </div>
+            <button class="chip langb" aria-label="Language">ខ្មែរ</button
+            ><button class="chip themeb" aria-label="Theme">🌙</button>
+          </header>
           <section class="pane" id="home">
-            <h1
-              class="center"
-              data-en="hi! I’m your study and career helper"
-              data-km="សួស្តី! ខ្ញុំជាជំនួយការសិក្សា និងការងាររបស់អ្នក"
-            ></h1>
+            <div class="dg">
+              <div class="cd fr">
+                <b data-en="Friends" data-km="មិត្តភក្តិ"></b>
+                <div id="fl"></div>
+                <div class="add">
+                  <input id="fi" maxlength="20" aria-label="friend" /><button
+                    class="chip"
+                    id="fa"
+                    data-en="Add friend"
+                    data-km="បន្ថែមមិត្ត"
+                  ></button>
+                </div>
+              </div>
+              <div class="cd ev">
+                <b data-en="Upcoming events" data-km="ព្រឹត្តិការណ៍ខាងមុខ"></b>
+                <div id="el"></div>
+                <button
+                  class="more"
+                  data-go="scholarships"
+                  data-en="See more →"
+                  data-km="មើលបន្ថែម →"
+                ></button>
+              </div>
+              <div class="rings">
+                <div class="rcard">
+                  <div data-en="Attendance" data-km="វត្តមាន"></div>
+                  <svg class="rg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="rt" cx="50" cy="50" r="38" />
+                    <circle class="rv" id="r1" cx="50" cy="50" r="38" />
+                    <text x="50" y="57" text-anchor="middle" id="r1t"></text>
+                  </svg>
+                </div>
+                <div class="rcard">
+                  <div data-en="Tasks done" data-km="កិច្ចការបានធ្វើ"></div>
+                  <svg class="rg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="rt" cx="50" cy="50" r="38" />
+                    <circle class="rv" id="r2" cx="50" cy="50" r="38" />
+                    <text x="50" y="57" text-anchor="middle" id="r2t"></text>
+                  </svg>
+                </div>
+                <div class="rcard">
+                  <div data-en="Practice score" data-km="ពិន្ទុលំហាត់"></div>
+                  <svg class="rg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="rt" cx="50" cy="50" r="38" />
+                    <circle class="rv" id="r3" cx="50" cy="50" r="38" />
+                    <text x="50" y="57" text-anchor="middle" id="r3t"></text>
+                  </svg>
+                </div>
+                <button
+                  class="more"
+                  data-go="grade12"
+                  data-en="See more →"
+                  data-km="មើលបន្ថែម →"
+                ></button>
+              </div>
+              <div class="cd sch">
+                <b
+                  data-en="My schedule and to-do list"
+                  data-km="កាលវិភាគ និងបញ្ជីកិច្ចការរបស់ខ្ញុំ"
+                ></b>
+                <div class="schg">
+                  <div id="cal"></div>
+                  <div>
+                    <p class="m" id="sd"></p>
+                    <div id="tl"></div>
+                    <div class="add">
+                      <input id="ti" maxlength="80" /><button
+                        class="chip"
+                        id="ta"
+                        data-en="Add"
+                        data-km="បន្ថែម"
+                      ></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cd pend">
+                <b
+                  data-en="Pending applications"
+                  data-km="ពាក្យសុំដែលកំពុងរង់ចាំ"
+                ></b>
+                <div id="pl"></div>
+                <div class="add">
+                  <select id="ay">
+                    <option value="Job"></option>
+                    <option value="Scholarship"></option></select
+                  ><input id="at" maxlength="60" /><input
+                    id="ad"
+                    type="date"
+                    aria-label="deadline"
+                  /><button
+                    class="chip"
+                    id="pa"
+                    data-en="Add"
+                    data-km="បន្ថែម"
+                  ></button>
+                </div>
+              </div>
+            </div>
             <p
-              class="m center"
-              data-en="Choose any section below to open its page:"
-              data-km="ជ្រើសរើសផ្នែកណាមួយខាងក្រោម ដើម្បីចូលទៅកាន់ទំព័រនោះ៖"
+              class="m"
+              data-en="Sample data for the demo."
+              data-km="ទិន្នន័យគំរូសម្រាប់ការសាកល្បង។"
+            ></p>
+          </section>
+          <section class="pane" id="cv">
+            <button class="chip back" data-go="home">
+              ← <span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
+
+            <h2 data-en="Make my CV" data-km="បង្កើត CV របស់ខ្ញុំ"></h2>
+            <p
+              class="m"
+              data-en="Choose a CV design format first, then fill in your details below to preview."
+              data-km="ជ្រើសរើសទម្រង់ CV ជាមុនសិន រួចបំពេញព័ត៌មានរបស់អ្នកខាងក្រោមដើម្បីមើលគំរូ។"
             ></p>
 
-            <button class="feat" data-go="cv">
-              <span>📄</span>
-              <span
-                data-en="Make a CV in Khmer or English"
-                data-km="បង្កើត CV ជាភាសាខ្មែរ ឬអង់គ្លេស"
-              ></span>
-            </button>
-            <button class="feat" data-go="grade12">
-              <span>🎓</span>
-              <span
-                data-en="Grade 12 practice with Khmer explanations"
-                data-km="លំហាត់ថ្នាក់ទី១២ មានការពន្យល់ជាភាសាខ្មែរ"
-              ></span>
-            </button>
-            <button class="feat" data-go="timer">
-              <span>⏰</span>
-              <span
-                data-en="Study timer to help you focus"
-                data-km="ម៉ោងសិក្សា ជួយឱ្យអ្នកផ្តោតអារម្មណ៍"
-              ></span>
-            </button>
-            <button class="feat" data-go="scholarships">
-              <span>🏆</span>
-              <span
-                data-en="Verified scholarships with deadlines"
-                data-km="អាហារូបករណ៍ដែលបានផ្ទៀងផ្ទាត់ មានថ្ងៃផុតកំណត់"
-              ></span>
-            </button>
-            <button class="feat" data-go="jobs">
-              <span>💼</span>
-              <span
-                data-en="Job hub for fresh graduates and interns"
-                data-km="មជ្ឈមណ្ឌលការងារសម្រាប់និស្សិតទើបចប់ និងកម្មសិក្សា"
-              ></span>
-            </button>
-            <button class="feat" data-go="community">
-              <span>👥</span>
-              <span
-                data-en="Community to ask questions and help each other"
-                data-km="សហគមន៍សម្រាប់សួរសំណួរ និងជួយគ្នាទៅវិញទៅមក"
-              ></span>
-            </button>
-            <button class="feat" data-go="contact">
-              <span>💬</span>
-              <span
-                data-en="Contact channels and support"
-                data-km="បណ្តាញទំនាក់ទំនង និងជំនួយ"
-              ></span>
-            </button>
-          </section>
-
-          <!-- Sub-page 1: Make CV -->
-          <section class="pane" id="cv">
-            <div class="sub-nav">
-              <h2 data-en="Make my CV" data-km="បង្កើត CV របស់ខ្ញុំ"></h2>
+            <div class="cv-picker" role="group" aria-label="CV design formats">
               <button
                 type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
+                class="cv-choice active"
+                data-cv-style="poster"
+              >
+                <img
+                  src="cv-poster.png"
+                  alt="Pink Poster CV template"
+                  class="cv-thumb-img"
+                />
+                <b data-en="1. Pink Poster" data-km="១. ផ្ទាំងពណ៌ផ្កាឈូក"></b>
+                <small
+                  data-en="Photo + Intro + Contact*, Education*, Experience* & Skills"
+                  data-km="រូបភាព + ណែនាំខ្លួន + ទំនាក់ទំនង* ការសិក្សា* បទពិសោធន៍* និងជំនាញ"
+                ></small>
+              </button>
+              <button type="button" class="cv-choice" data-cv-style="green">
+                <img
+                  src="cv-green.png"
+                  alt="Soft Green CV template"
+                  class="cv-thumb-img"
+                />
+                <b data-en="2. Soft Green" data-km="២. ទន់បៃតង"></b>
+                <small
+                  data-en="About Me + Experience + Education + Skills, Languages & Certs"
+                  data-km="អំពីខ្ញុំ + បទពិសោធន៍ + ការអប់រំ + ជំនាញ ភាសា និងវិញ្ញាបនបត្រ"
+                ></small>
+              </button>
+              <button type="button" class="cv-choice" data-cv-style="cards">
+                <img
+                  src="cv-cards.png"
+                  alt="Soft Cards CV template"
+                  class="cv-thumb-img"
+                />
+                <b data-en="3. Soft Cards" data-km="៣. កាតទន់ភ្លន់"></b>
+                <small
+                  data-en="Status badge + Profile, Approach, Experience, Education & Contact"
+                  data-km="ស្លាកស្ថានភាព + ប្រវត្តិសង្ខេប វិធីសាស្ត្រ បទពិសោធន៍ ការសិក្សា និងទំនាក់ទំនង"
+                ></small>
+              </button>
+            </div>
+
+            <div class="cv-photo-row">
+              <div id="cvPhotoThumb" class="cv-avatar-thumb">CV</div>
+              <div style="flex: 1; min-width: 180px">
+                <label
+                  for="cvPhotoInput"
+                  style="margin-top: 0"
+                  data-en="CV Photo"
+                  data-km="រូបភាព CV"
+                ></label>
+                <input
+                  id="cvPhotoInput"
+                  type="file"
+                  accept="image/*"
+                  style="padding: 7px 10px; font-size: 13.5px"
+                />
+              </div>
+              <button
+                type="button"
+                class="chip"
+                id="cvUseProfilePhoto"
+                data-en="Use profile photo"
+                data-km="ប្រើរូបប្រូហ្វាល"
+              ></button>
+              <button
+                type="button"
+                class="chip"
+                id="cvClearPhoto"
+                data-en="Remove photo"
+                data-km="លុបរូបភាព"
               ></button>
             </div>
-            <label for="fn" data-en="Full name" data-km="ឈ្មោះពេញ"></label>
-            <input id="fn" value="Sok Dara" />
+
+            <div class="cv-grid-2">
+              <div>
+                <label data-en="Full name" data-km="ឈ្មោះពេញ"></label>
+                <input id="fn" value="Sokha Lim" />
+              </div>
+              <div>
+                <label
+                  data-en="Role / Headline"
+                  data-km="តួនាទី / ចំណងជើង"
+                ></label>
+                <input id="fr" value="Social Media Marketing" />
+              </div>
+            </div>
+
             <label
-              for="fs"
-              data-en="School / University"
-              data-km="សាលា / សាកលវិទ្យាល័យ"
+              data-en="Profile / About me"
+              data-km="ប្រវត្តិសង្ខេប / អំពីខ្ញុំ"
             ></label>
-            <input id="fs" value="Royal University of Phnom Penh" />
-            <label
-              for="fk"
-              data-en="Skills (comma separated)"
-              data-km="ជំនាញ (ញែកដោយក្បៀស)"
-            ></label>
-            <input id="fk" value="Excel, English, Teamwork" />
+            <textarea id="fb" rows="3">
+Creative graduate who plans content, writes clear captions, and edits short videos with care and consistency.</textarea
+            >
+
+            <div class="cv-grid-2">
+              <div>
+                <label
+                  data-en="School / University"
+                  data-km="សាលា / សាកលវិទ្យាល័យ"
+                ></label>
+                <input id="fs" value="Sample University, Phnom Penh" />
+              </div>
+              <div>
+                <label
+                  data-en="Education details"
+                  data-km="ព័ត៌មានការសិក្សា"
+                ></label>
+                <input id="fe" value="2021–2025 · Bachelor's Degree" />
+              </div>
+            </div>
+
+            <label data-en="Work experience" data-km="បទពិសោធន៍ការងារ"></label>
+            <textarea id="fx" rows="2">
+Content Creator & Intern — Managed social posts, short videos, and event support.</textarea
+            >
+
+            <div class="cv-grid-2">
+              <div>
+                <label
+                  data-en="Skills (comma separated)"
+                  data-km="ជំនាញ (ញែកដោយក្បៀស)"
+                ></label>
+                <input
+                  id="fk"
+                  value="Canva, CapCut, Excel, Communication, Teamwork"
+                />
+              </div>
+              <div>
+                <label
+                  data-en="Contact & Location"
+                  data-km="ទំនាក់ទំនង និងទីតាំង"
+                ></label>
+                <input
+                  id="fc"
+                  value="sokha@example.com · 012 345 678 · Phnom Penh"
+                />
+              </div>
+            </div>
+
+            <div class="cv-grid-2">
+              <div>
+                <label
+                  data-en="Languages & Certificates"
+                  data-km="ភាសា និងវិញ្ញាបនបត្រ"
+                ></label>
+                <input
+                  id="flang"
+                  value="Khmer (Native), English · Basic Excel Cert"
+                />
+              </div>
+              <div>
+                <label
+                  data-en="Status / Approach note"
+                  data-km="ស្ថានភាព / កំណត់ចំណាំ"
+                ></label>
+                <input
+                  id="fnote"
+                  value="Open to new roles · Organized & reliable"
+                />
+              </div>
+            </div>
+
             <div class="cvp" id="pv"></div>
             <p>
               <button
-                type="button"
                 class="btn"
                 id="dlb"
                 data-en="Download PDF – $1"
@@ -1047,18 +1723,12 @@
             ></p>
           </section>
 
-          <!-- Sub-page 2: Grade 12 -->
           <section class="pane" id="grade12">
-            <div class="sub-nav">
-              <h2 data-en="Grade 12 practice" data-km="លំហាត់ថ្នាក់ទី១២"></h2>
-              <button
-                type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
-              ></button>
-            </div>
+            <button class="chip back" data-go="home">
+              ← <span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
+
+            <h2 data-en="Grade 12 practice" data-km="លំហាត់ថ្នាក់ទី១២"></h2>
             <p
               class="m"
               data-en="Free sample question"
@@ -1069,21 +1739,13 @@
                 data-en="Math: if 2x + 4 = 10, what is x?"
                 data-km="គណិតវិទ្យា៖ បើ 2x + 4 = 10 តើ x ស្មើប៉ុន្មាន?"
               ></b>
-              <button type="button" class="btn alt opt" data-a="0">
-                x = 2
-              </button>
-              <button type="button" class="btn alt opt" data-a="1">
-                x = 3
-              </button>
-              <button type="button" class="btn alt opt" data-a="0">
-                x = 4
-              </button>
+              <button class="btn alt opt" data-a="0">x = 2</button
+              ><button class="btn alt opt" data-a="1">x = 3</button
+              ><button class="btn alt opt" data-a="0">x = 4</button>
               <p id="res"></p>
             </div>
             <button
-              type="button"
               class="btn"
-              id="unlock-pack"
               data-en="Unlock full pack – $0.50"
               data-km="ដោះសោកញ្ចប់ពេញ – $0.50"
             ></button>
@@ -1092,21 +1754,8 @@
               data-en="Real packs: 20 questions with Khmer explanations."
               data-km="កញ្ចប់ពិត៖ ២០សំណួរ មានការពន្យល់ជាភាសាខ្មែរ។"
             ></p>
-          </section>
-
-          <!-- Sub-page 3: Study Timer -->
-          <section class="pane" id="timer">
-            <div class="sub-nav">
-              <h2 data-en="Study timer" data-km="ម៉ោងសិក្សា"></h2>
-              <button
-                type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
-              ></button>
-            </div>
             <div class="card center">
+              <b data-en="Study timer" data-km="ម៉ោងសិក្សា"></b>
               <div class="ring">
                 <svg viewBox="0 0 120 120" aria-hidden="true">
                   <circle class="rb" cx="60" cy="60" r="52" />
@@ -1114,14 +1763,12 @@
                 </svg>
                 <div class="tt"><b>📚</b><span id="tface">25:00</span></div>
               </div>
-              <p id="tmsg" class="m" role="status"></p>
+              <p id="tmsg" role="status"></p>
               <div class="pre">
-                <button type="button" class="chip" data-m="15">15</button>
-                <button type="button" class="chip active" data-m="25">
-                  25
-                </button>
-                <button type="button" class="chip" data-m="45">45</button>
-                <input
+                <button class="chip" data-m="15">15</button
+                ><button class="chip" data-m="25">25</button
+                ><button class="chip" data-m="45">45</button
+                ><input
                   id="tc"
                   type="number"
                   min="1"
@@ -1129,12 +1776,10 @@
                   value="25"
                   style="width: 80px"
                   aria-label="minutes"
-                />
-                <span data-en="min" data-km="នាទី"></span>
+                /><span data-en="min" data-km="នាទី"></span>
               </div>
-              <button type="button" class="btn" id="tgo"></button>
-              <button
-                type="button"
+              <button class="btn" id="tgo"></button
+              ><button
                 class="btn alt"
                 id="trs"
                 data-en="Reset"
@@ -1143,36 +1788,28 @@
             </div>
           </section>
 
-          <!-- Sub-page 4: Jobs -->
           <section class="pane" id="jobs">
-            <div class="sub-nav">
-              <h2 data-en="Job hub" data-km="មជ្ឈមណ្ឌលការងារ"></h2>
-              <button
-                type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
-              ></button>
-            </div>
+            <button class="chip back" data-go="home">
+              ← <span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
+
+            <h2 data-en="Job hub" data-km="មជ្ឈមណ្ឌលការងារ"></h2>
             <p
               class="m"
               data-en="Sample data – verified weekly in the real site"
               data-km="ទិន្នន័យគំរូ – ផ្ទៀងផ្ទាត់រាល់សប្តាហ៍ក្នុងគេហទំព័រពិត"
             ></p>
             <div class="card">
-              <b>Junior Accountant</b>
-              <span class="tag">Phnom Penh</span>
-              <span class="tag">Fresh grad OK</span>
+              <b>Junior Accountant</b><span class="tag">Phnom Penh</span
+              ><span class="tag">Fresh grad OK</span>
               <p class="m">
                 <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>: 20 Dec
                 2026
               </p>
             </div>
             <div class="card">
-              <b>Marketing Intern</b>
-              <span class="tag">Siem Reap</span>
-              <span class="tag">Internship</span>
+              <b>Marketing Intern</b><span class="tag">Siem Reap</span
+              ><span class="tag">Internship</span>
               <p class="m">
                 <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>: 28 Dec
                 2026
@@ -1180,28 +1817,20 @@
             </div>
           </section>
 
-          <!-- Sub-page 5: Scholarships -->
           <section class="pane" id="scholarships">
-            <div class="sub-nav">
-              <h2 data-en="Scholarships" data-km="អាហារូបករណ៍"></h2>
-              <button
-                type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
-              ></button>
-            </div>
+            <button class="chip back" data-go="home">
+              ← <span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
+
+            <h2 data-en="Scholarships" data-km="អាហារូបករណ៍"></h2>
             <p
               class="m"
               data-en="Sample data – always check the official website"
               data-km="ទិន្នន័យគំរូ – សូមពិនិត្យគេហទំព័រផ្លូវការជានិច្ច"
             ></p>
             <div class="card">
-              <b>Example Government Scholarship</b>
-              <span class="tag">Korea</span>
-              <span class="tag">Master</span>
-              <span class="tag">Full</span>
+              <b>Example Government Scholarship</b><span class="tag">Korea</span
+              ><span class="tag">Master</span><span class="tag">Full</span>
               <p class="m">
                 <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>:
                 <span class="dl">30 Jan 2027</span> ·
@@ -1209,27 +1838,19 @@
                 5 Dec 2026
               </p>
               <button
-                type="button"
                 class="btn alt"
-                id="checklist-btn"
                 data-en="Checklist + alerts – $1/month"
                 data-km="បញ្ជីពិនិត្យ + ការជូនដំណឹង – $1/ខែ"
               ></button>
             </div>
           </section>
 
-          <!-- Sub-page 6: Community -->
           <section class="pane" id="community">
-            <div class="sub-nav">
-              <h2 data-en="Community" data-km="សហគមន៍"></h2>
-              <button
-                type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
-              ></button>
-            </div>
+            <button class="chip back" data-go="home">
+              ← <span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
+
+            <h2 data-en="Community" data-km="សហគមន៍"></h2>
             <p
               class="m"
               data-en="Ask questions and help each other."
@@ -1240,202 +1861,48 @@
               data-en="Be kind. Never share phone numbers or private details. Report bad posts."
               data-km="សូមមានសុភាព។ កុំចែករំលែកលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។ សូមរាយការណ៍ប៉ុស្តិ៍មិនសមរម្យ។"
             ></div>
-            <label for="cn" data-en="Your name" data-km="ឈ្មោះរបស់អ្នក"></label>
-            <input id="cn" maxlength="20" placeholder="Dara" />
-            <label for="cg" data-en="Topic" data-km="ប្រធានបទ"></label>
-            <select id="cg">
+            <input id="cn" maxlength="20" />
+            <label data-en="Topic" data-km="ប្រធានបទ"></label
+            ><select id="cg">
               <option>Grade 12</option>
               <option>Scholarship</option>
               <option>CV</option>
               <option>Jobs</option>
               <option>General</option>
             </select>
-            <label
-              for="cx"
-              data-en="Question or message"
-              data-km="សំណួរ ឬសារ"
-            ></label>
-            <textarea
-              id="cx"
-              maxlength="300"
-              rows="3"
-              placeholder="..."
-            ></textarea>
-            <button
-              type="button"
-              class="btn"
-              id="cp"
-              data-en="Post"
-              data-km="ផុស"
-            ></button>
+            <label></label
+            ><textarea id="cx" maxlength="300" rows="3"></textarea>
+            <button class="btn" id="cp" data-en="Post" data-km="ផុស"></button>
             <p
               class="m"
-              data-en="Demo: posts stay in your browser only."
-              data-km="គំរូ៖ ប៉ុស្តិ៍រក្សាទុកតែក្នុងកម្មវិធីរុករករបស់អ្នក។"
+              data-en="Demo: posts stay on your screen only. The real site will share them with everyone."
+              data-km="គំរូ៖ ប៉ុស្តិ៍បង្ហាញតែលើអេក្រង់របស់អ្នក។ គេហទំព័រពិតនឹងចែករំលែកជាមួយអ្នកទាំងអស់គ្នា។"
             ></p>
             <div id="feed"></div>
           </section>
 
-          <!-- Sub-page 7: Contact -->
           <section class="pane" id="contact">
-            <div class="sub-nav">
-              <h2 data-en="Contact" data-km="ទំនាក់ទំនង"></h2>
-              <button
-                type="button"
-                class="back-btn"
-                data-go="home"
-                data-en="← Back to Home"
-                data-km="← ត្រឡប់ទៅទំព័រដើម"
-              ></button>
-            </div>
-            <div class="card">
-              <p
-                data-en="Telegram: @yourbrand (replace)"
-                data-km="Telegram៖ @yourbrand (ជំនួសដោយរបស់អ្នក)"
-              ></p>
-              <p
-                data-en="TikTok: @yourtiktok (replace)"
-                data-km="TikTok៖ @yourtiktok (ជំនួសដោយរបស់អ្នក)"
-              ></p>
-            </div>
-          </section>
-        </div>
-      </main>
+            <button class="chip back" data-go="home">
+              ← <span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង"></span>
+            </button>
 
-      <!-- Single Character Slot: 10s Stickwoman -> 10s Stickman in Same Position -->
-      <div class="duo" aria-live="polite">
-        <div class="who g talk" id="wg">
-          <div class="bubble" id="bg">
-            <span
-              data-en="hi! I will help you with Grade 12 exams and scholarships"
-              data-km="សួស្តី! ខ្ញុំនឹងជួយអ្នកអំពីការប្រឡងថ្នាក់ទី១២ និងអាហារូបករណ៍"
-            ></span>
-          </div>
-          <svg class="fig girl" viewBox="0 0 120 180" aria-hidden="true">
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M34 34 C36 14 78 8 90 28 C100 46 84 68 60 68 C38 68 28 52 34 34"
-              />
-              <path d="M50 12 C66 5 86 10 92 26" />
-              <path d="M30 40 C18 62 24 92 36 104" />
-              <path d="M92 36 C106 62 100 92 88 106" />
-              <path d="M34 32 C50 14 82 14 91 32" />
-              <path d="M42 24 C52 18 70 18 80 24" />
-              <path d="M26 56 C22 76 28 90 32 96" />
-              <circle
-                cx="50"
-                cy="38"
-                r="2.8"
-                fill="currentColor"
-                stroke="none"
-              />
-              <circle
-                cx="73"
-                cy="38"
-                r="2.8"
-                fill="currentColor"
-                stroke="none"
-              />
-              <path d="M53 49 Q62 58 72 49" />
-              <ellipse
-                cx="42"
-                cy="48"
-                rx="7"
-                ry="5"
-                fill="#f5a9b8"
-                stroke="none"
-                opacity=".7"
-              />
-              <ellipse
-                cx="82"
-                cy="48"
-                rx="7"
-                ry="5"
-                fill="#f5a9b8"
-                stroke="none"
-                opacity=".7"
-              />
-              <path d="M61 66 C60 84 63 98 62 106" />
-              <path d="M62 106 L42 134 L84 134 Z" />
-              <path d="M60 134 C58 148 50 158 42 170" />
-              <path d="M62 134 C66 148 76 158 84 170" />
-              <path class="armL" d="M62 84 Q44 92 26 76" />
-              <path class="armR" d="M62 84 Q80 92 98 76" />
-            </g>
-          </svg>
-        </div>
-        <div class="who b" id="wb">
-          <div class="bubble" id="bb">
-            <span
-              data-en="and I will help you with the CV maker and job hub"
-              data-km="ហើយខ្ញុំនឹងជួយអ្នកអំពីការបង្កើត CV និងការស្វែងរកការងារ"
-            ></span>
-          </div>
-          <svg class="fig boy" viewBox="0 0 120 180" aria-hidden="true">
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M34 34 C36 14 78 8 90 28 C100 46 84 68 60 68 C38 68 28 52 34 34"
-              />
-              <path d="M50 12 C66 5 86 10 92 26" />
-              <circle
-                cx="50"
-                cy="38"
-                r="2.8"
-                fill="currentColor"
-                stroke="none"
-              />
-              <circle
-                cx="73"
-                cy="38"
-                r="2.8"
-                fill="currentColor"
-                stroke="none"
-              />
-              <path d="M53 49 Q62 58 72 49" />
-              <ellipse
-                cx="42"
-                cy="48"
-                rx="7"
-                ry="5"
-                fill="#f5a9b8"
-                stroke="none"
-                opacity=".7"
-              />
-              <ellipse
-                cx="82"
-                cy="48"
-                rx="7"
-                ry="5"
-                fill="#f5a9b8"
-                stroke="none"
-                opacity=".7"
-              />
-              <path d="M61 66 C60 84 63 98 62 120" />
-              <path d="M60 120 C58 138 50 152 42 170" />
-              <path d="M62 120 C66 138 76 152 84 170" />
-              <path class="armL" d="M62 84 Q44 92 26 76" />
-              <path class="armR" d="M62 84 Q80 92 98 76" />
-            </g>
-          </svg>
+            <h2 data-en="Contact" data-km="ទំនាក់ទំនង"></h2>
+            <p
+              data-en="Telegram: @yourbrand (replace)"
+              data-km="Telegram៖ @yourbrand (ជំនួសដោយរបស់អ្នក)"
+            ></p>
+            <p
+              data-en="TikTok: @yourtiktok (replace)"
+              data-km="TikTok៖ @yourtiktok (ជំនួសដោយរបស់អ្នក)"
+            ></p>
+          </section>
         </div>
       </div>
     </div>
-
-    <div
-      class="modal"
-      id="mod"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="mod-title"
-    >
+    <div class="modal" id="mod">
       <div class="win">
-        <h2
-          id="mod-title"
-          data-en="Pay with ABA"
-          data-km="បង់ប្រាក់តាម ABA"
-        ></h2>
+        <h2 data-en="Pay with ABA" data-km="បង់ប្រាក់តាម ABA"></h2>
         <p
-          id="mod-sub"
           data-en="Scan to pay $1.00 · Ref: CV-4821"
           data-km="ស្កេនដើម្បីបង់ $1.00 · លេខយោង៖ CV-4821"
         ></p>
@@ -1449,395 +1916,966 @@
           data-en="Demo: no real payment happens here."
           data-km="គំរូ៖ គ្មានការបង់ប្រាក់ពិតទេ។"
         ></p>
-        <button
-          type="button"
-          class="btn"
-          id="mc"
-          data-en="Close"
-          data-km="បិទ"
-        ></button>
+        <button class="btn" id="mc" data-en="Close" data-km="បិទ"></button>
       </div>
     </div>
 
     <script>
-      const R = document.documentElement;
-      const AUTH_KEY = "sp_auth_user";
-      let lang = localStorage.getItem("sp_lang") || "km";
-      let loggedInEmail = localStorage.getItem(AUTH_KEY) || "";
-      let view = "home";
-
-      const names = {
+      var savedLangPref = localStorage.getItem("studypath_lang");
+      var lang =
+          savedLangPref === "km" || savedLangPref === "en"
+            ? savedLangPref
+            : "en",
+        view = "home",
+        R = document.documentElement;
+      var names = {
         home: ["home.", "ទំព័រដើម"],
         cv: ["make CV.", "បង្កើត CV"],
         grade12: ["grade 12.", "ថ្នាក់ទី១២"],
-        timer: ["study timer.", "ម៉ោងសិក្សា"],
         jobs: ["job hub.", "ការងារ"],
         scholarships: ["scholarships.", "អាហារូបករណ៍"],
+        login: ["log in.", "ចូលគណនី"],
         community: ["community.", "សហគមន៍"],
         contact: ["contact.", "ទំនាក់ទំនង"],
       };
-
-      const $ = (s) => document.querySelector(s);
-
-      function applyThemeIcon() {
-        const isDark =
-          R.dataset.theme === "dark" ||
-          (R.dataset.theme !== "light" &&
-            matchMedia("(prefers-color-scheme: dark)").matches);
-        $("#theme").textContent = isDark ? "☀️" : "🌙";
+      function $(s) {
+        return document.querySelector(s);
       }
-
-      const savedTheme = localStorage.getItem("sp_theme");
-      if (savedTheme === "dark" || savedTheme === "light") {
-        R.dataset.theme = savedTheme;
-      }
-      applyThemeIcon();
-
-      function syncAuthUI() {
-        const isAuthed = Boolean(loggedInEmail);
-        $("#auth-view").classList.toggle("on", !isAuthed);
-        $("#app-view").classList.toggle("on", isAuthed);
-        $("#logout-btn").style.display = isAuthed ? "inline-block" : "none";
-        if (isAuthed) {
-          $("#user-badge").style.display = "inline-block";
-          $("#user-badge").textContent = loggedInEmail;
-        } else {
-          $("#user-badge").style.display = "none";
-        }
-      }
-
       function paint() {
-        document.querySelectorAll("[data-en]").forEach((el) => {
-          el.textContent = el.getAttribute(
-            lang === "en" ? "data-en" : "data-km",
-          );
+        if (view == "login") view = "home";
+        document.body.dataset.v = view;
+        try {
+          if (location.hash != "#" + view)
+            history.replaceState(null, "", "#" + view);
+        } catch (e) {}
+        document.querySelectorAll("[data-en]").forEach(function (e) {
+          e.textContent = e.getAttribute(lang == "en" ? "data-en" : "data-km");
         });
-        R.lang = lang === "en" ? "en" : "km";
-        localStorage.setItem("sp_lang", lang);
-        $("#lang").textContent = lang === "en" ? "ខ្មែរ" : "EN";
-        $("#ttl").textContent = names[view][lang === "en" ? 0 : 1];
-
-        syncAuthUI();
-
-        document.querySelectorAll(".pane").forEach((p) => {
-          p.classList.toggle("on", p.id === view);
-        });
-        document.querySelectorAll(".ic").forEach((b) => {
-          b.setAttribute("aria-current", String(b.dataset.go === view));
+        R.lang = lang == "en" ? "en" : "km";
+        document.querySelectorAll(".langb").forEach(function (b) {
+          b.textContent = lang == "en" ? "ខ្មែរ" : "EN";
         });
 
-        updateTimerButtonLabel();
+        document.querySelectorAll(".pane").forEach(function (p) {
+          p.classList.toggle("on", p.id == view);
+        });
+        document.querySelectorAll(".nv").forEach(function (b) {
+          b.setAttribute("aria-current", b.dataset.go == view);
+        });
         pv();
-        renderFeed();
+        ui();
       }
 
-      $("#demo-fill").onclick = () => {
-        $("#login-email").value = "sophany@studypath.kh";
-        $("#login-pass").value = "123456";
-        $("#login-err").textContent = "";
-      };
+      var cvStyle = "poster";
+      var cvPhotoData = "";
 
-      $("#login-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = $("#login-email").value.trim();
-        const pass = $("#login-pass").value.trim();
-        if (!email || !email.includes("@")) {
-          $("#login-err").textContent =
-            lang === "en"
-              ? "Please enter a valid email."
-              : "សូមបញ្ចូលអ៊ីមែលឱ្យបានត្រឹមត្រូវ។";
-          return;
+      function syncCvPhotoThumb() {
+        var thumb = $("#cvPhotoThumb");
+        if (!thumb) return;
+        var initials = ($("#fn").value.trim() || "CV").charAt(0).toUpperCase();
+        if (cvPhotoData) {
+          thumb.innerHTML =
+            '<img src="' +
+            cvPhotoData +
+            '" alt="CV Photo" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;" />';
+        } else {
+          thumb.textContent = initials;
         }
-        if (pass.length < 4) {
-          $("#login-err").textContent =
-            lang === "en"
-              ? "Password must be at least 4 characters."
-              : "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងហោចណាស់ ៤ តួអក្សរ។";
-          return;
+      }
+
+      function renderCvPicHtml(cls) {
+        var initials = ($("#fn").value.trim() || "CV").charAt(0).toUpperCase();
+        if (cvPhotoData) {
+          return (
+            '<img class="' +
+            cls +
+            '" src="' +
+            cvPhotoData +
+            '" alt="CV Photo" />'
+          );
         }
-        $("#login-err").textContent = "";
-        loggedInEmail = email;
-        localStorage.setItem(AUTH_KEY, email);
-        view = "home";
-        location.hash = "home";
-        paint();
+        return '<div class="' + cls + '">' + initials + "</div>";
+      }
+
+      document.querySelectorAll("[data-cv-style]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cvStyle = btn.dataset.cvStyle;
+          document.querySelectorAll("[data-cv-style]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          pv();
+        });
       });
 
-      $("#logout-btn").onclick = () => {
-        loggedInEmail = "";
-        localStorage.removeItem(AUTH_KEY);
-        $("#login-pass").value = "";
-        paint();
-      };
+      $("#cvPhotoInput").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          cvPhotoData = ev.target.result;
+          syncCvPhotoThumb();
+          pv();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $("#cvUseProfilePhoto").addEventListener("click", function () {
+        var savedUser =
+          JSON.parse(localStorage.getItem("studypath_user") || "null") || {};
+        if (savedUser.avatar) {
+          cvPhotoData = savedUser.avatar;
+          syncCvPhotoThumb();
+          pv();
+        }
+      });
+
+      $("#cvClearPhoto").addEventListener("click", function () {
+        cvPhotoData = "";
+        $("#cvPhotoInput").value = "";
+        syncCvPhotoThumb();
+        pv();
+      });
 
       function pv() {
-        const skills = $("#fk")
+        syncCvPhotoThumb();
+        var name = $("#fn").value.trim() || T("Your Name", "ឈ្មោះរបស់អ្នក");
+        var role =
+          $("#fr").value.trim() ||
+          T("Student / Applicant", "និស្សិត / បេក្ខជន");
+        var bio = $("#fb").value.trim();
+        var school = $("#fs").value.trim();
+        var edu = $("#fe").value.trim();
+        var exp = $("#fx").value.trim();
+        var contact = $("#fc").value.trim();
+        var extra = $("#flang").value.trim();
+        var note = $("#fnote").value.trim();
+        var skills = $("#fk")
           .value.split(",")
-          .map((x) => x.trim())
-          .filter(Boolean)
-          .join(" · ");
-        const eduLabel = lang === "en" ? "Education" : "ការសិក្សា";
-        const skillLabel = lang === "en" ? "Skills" : "ជំនាញ";
-        const box = $("#pv");
-        box.innerHTML = "";
+          .map(function (x) {
+            return x.trim();
+          })
+          .filter(Boolean);
 
-        const h3 = document.createElement("h3");
-        h3.textContent =
-          $("#fn").value.trim() ||
-          (lang === "en" ? "Your Name" : "ឈ្មោះរបស់អ្នក");
+        var pillsHtml = skills
+          .map(function (sk) {
+            return '<span class="cv-pill">' + sk + "</span>";
+          })
+          .join("");
 
-        const eduTitle = document.createElement("div");
-        eduTitle.className = "cv-sec";
-        eduTitle.textContent = eduLabel;
-
-        const eduVal = document.createElement("p");
-        eduVal.textContent = $("#fs").value.trim() || "-";
-
-        const skillTitle = document.createElement("div");
-        skillTitle.className = "cv-sec";
-        skillTitle.textContent = skillLabel;
-
-        const skillVal = document.createElement("p");
-        skillVal.textContent = skills || "-";
-
-        box.append(h3, eduTitle, eduVal, skillTitle, skillVal);
+        var box = $("#pv");
+        if (cvStyle === "green") {
+          box.innerHTML =
+            '<div class="cv-sheet cv-skin-green">' +
+            '<div class="cv-top">' +
+            renderCvPicHtml("cv-pic") +
+            '<div><span class="tag">' +
+            T("Fresh Profile", "ប្រវត្តិថ្មី") +
+            '</span><h3 style="margin:4px 0 2px">' +
+            name +
+            "</h3><p class='m'>" +
+            role +
+            "</p></div></div>" +
+            '<div class="cv-cols">' +
+            '<div><div class="cv-box"><h4>' +
+            T("About Me", "អំពីខ្ញុំ") +
+            "</h4><p>" +
+            bio +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Work Experience", "បទពិសោធន៍ការងារ") +
+            "</h4><p>" +
+            exp +
+            "</p></div></div>" +
+            '<div><div class="cv-box"><h4>' +
+            T("Education", "ការអប់រំ") +
+            "</h4><p><b>" +
+            school +
+            "</b><br/>" +
+            edu +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Skills & Certificates", "ជំនាញ និងវិញ្ញាបនបត្រ") +
+            '</h4><div class="cv-pills">' +
+            pillsHtml +
+            "</div>" +
+            (extra
+              ? "<p class='m' style='margin-top:8px'>" + extra + "</p>"
+              : "") +
+            "</div>" +
+            '<div class="cv-box"><h4>' +
+            T("Contact", "ទំនាក់ទំនង") +
+            "</h4><p>" +
+            contact +
+            "</p></div></div></div></div>";
+        } else if (cvStyle === "cards") {
+          box.innerHTML =
+            '<div class="cv-sheet cv-skin-cards">' +
+            '<div class="cv-top">' +
+            renderCvPicHtml("cv-pic") +
+            '<div><h3 style="margin:0">' +
+            name +
+            "</h3><p class='m'>" +
+            role +
+            "</p>" +
+            (note ? '<span class="cv-badge">' + note + "</span>" : "") +
+            "</div></div>" +
+            '<div class="cv-cols">' +
+            '<div><div class="cv-box"><h4>' +
+            T("Profile", "ប្រវត្តិសង្ខេប") +
+            "</h4><p>" +
+            bio +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Work Experience", "បទពិសោធន៍ការងារ") +
+            "</h4><p>" +
+            exp +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Education", "ការអប់រំ") +
+            "</h4><p><b>" +
+            school +
+            "</b><br/>" +
+            edu +
+            "</p></div></div>" +
+            '<div><div class="cv-box"><h4>' +
+            T("Expertise & Skills", "ជំនាញឯកទេស") +
+            '</h4><div class="cv-pills">' +
+            pillsHtml +
+            "</div></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Languages & Notes", "ភាសា និងកំណត់ចំណាំ") +
+            "</h4><p>" +
+            (extra || note) +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Contact", "ទំនាក់ទំនង") +
+            "</h4><p>" +
+            contact +
+            "</p></div></div></div></div>";
+        } else {
+          box.innerHTML =
+            '<div class="cv-sheet cv-skin-poster">' +
+            '<div class="cv-top">' +
+            renderCvPicHtml("cv-pic") +
+            '<div><span class="m">' +
+            role +
+            '</span><h3 style="margin:2px 0 4px">' +
+            name +
+            "</h3><p>" +
+            bio +
+            "</p></div></div>" +
+            '<div class="cv-cols">' +
+            '<div><div class="cv-box"><h4>' +
+            T("Contact*", "ទំនាក់ទំនង*") +
+            "</h4><p>" +
+            contact +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Education*", "ការសិក្សា*") +
+            "</h4><p><b>" +
+            school +
+            "</b><br/>" +
+            edu +
+            "</p></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Experience*", "បទពិសោធន៍*") +
+            "</h4><p>" +
+            exp +
+            "</p></div></div>" +
+            '<div><div class="cv-box"><h4>' +
+            T("Skills & Tools", "ជំនាញ និងឧបករណ៍") +
+            '</h4><div class="cv-pills">' +
+            pillsHtml +
+            "</div></div>" +
+            '<div class="cv-box"><h4>' +
+            T("Extra & Highlights", "ព័ត៌មានបន្ថែម") +
+            "</h4><p>" +
+            [extra, note].filter(Boolean).join(" · ") +
+            "</p></div></div></div></div>";
+        }
       }
 
-      function go(v) {
-        if (!loggedInEmail) return;
-        if (!names[v]) v = "home";
-        view = v;
-        if (location.hash !== "#" + v) location.hash = v;
-        paint();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.addEventListener("click", (e) => {
-        const g = e.target.closest("[data-go]");
-        if (g) go(g.dataset.go);
+      [
+        "#fn",
+        "#fr",
+        "#fb",
+        "#fs",
+        "#fe",
+        "#fx",
+        "#fk",
+        "#fc",
+        "#flang",
+        "#fnote",
+      ].forEach(function (s) {
+        var el = $(s);
+        if (el) el.addEventListener("input", pv);
       });
 
-      window.addEventListener("hashchange", () => {
-        const v = location.hash.slice(1);
-        if (names[v] && loggedInEmail) {
+      function go(v) {
+        view = v;
+        if (location.hash != "#" + v) location.hash = v;
+        paint();
+        window.scrollTo(0, 0);
+      }
+      document.addEventListener("click", function (e) {
+        var g = e.target.closest("[data-go]");
+        if (g) go(g.dataset.go);
+      });
+      window.addEventListener("hashchange", function () {
+        var v = location.hash.slice(1);
+        if (names[v]) {
           view = v;
           paint();
         }
       });
-
-      $("#lang").onclick = () => {
-        lang = lang === "en" ? "km" : "en";
-        paint();
-      };
-
-      $("#theme").onclick = () => {
-        const isDark =
-          R.dataset.theme === "dark" ||
-          (R.dataset.theme !== "light" &&
-            matchMedia("(prefers-color-scheme: dark)").matches);
-        R.dataset.theme = isDark ? "light" : "dark";
-        localStorage.setItem("sp_theme", R.dataset.theme);
-        applyThemeIcon();
-      };
-
-      ["#fn", "#fs", "#fk"].forEach((s) => {
-        $(s).addEventListener("input", pv);
-      });
-
-      function openPayModal(enText, kmText) {
-        $("#mod-sub").textContent = lang === "en" ? enText : kmText;
-        $("#mod").classList.add("on");
-      }
-      function closePayModal() {
-        $("#mod").classList.remove("on");
-      }
-
-      $("#dlb").onclick = () =>
-        openPayModal(
-          "Scan to pay $1.00 · Ref: CV-4821",
-          "ស្កេនដើម្បីបង់ $1.00 · លេខយោង៖ CV-4821",
-        );
-      $("#unlock-pack").onclick = () =>
-        openPayModal(
-          "Scan to pay $0.50 · Ref: G12-20Q",
-          "ស្កេនដើម្បីបង់ $0.50 · លេខយោង៖ G12-20Q",
-        );
-      $("#checklist-btn").onclick = () =>
-        openPayModal(
-          "Scan to pay $1.00/mo · Ref: SCH-01",
-          "ស្កេនដើម្បីបង់ $1.00/ខែ · លេខយោង៖ SCH-01",
-        );
-      $("#mc").onclick = closePayModal;
-      $("#mod").addEventListener("click", (e) => {
-        if (e.target === $("#mod")) closePayModal();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closePayModal();
-      });
-
-      document.querySelectorAll(".opt").forEach((btn) => {
-        btn.onclick = () => {
-          const ok = btn.dataset.a === "1";
-          const res = $("#res");
-          res.className = ok ? "ok" : "no";
-          res.textContent = ok
-            ? lang === "en"
-              ? "Correct! 2x = 6, so x = 3."
-              : "ត្រឹមត្រូវ! 2x = 6 ដូច្នេះ x = 3។"
-            : lang === "en"
-              ? "Not quite! Subtract 4 from 10 to get 2x = 6, then divide by 2."
-              : "មិនទាន់ត្រឹមត្រូវទេ! ដក 4 ពី 10 បាន 2x = 6 បន្ទាប់មកចែកនឹង 2។";
+      document.querySelectorAll(".langb").forEach(function (b) {
+        b.onclick = function () {
+          lang = lang == "en" ? "km" : "en";
+          localStorage.setItem("studypath_lang", lang);
+          paint();
         };
       });
-
-      const CIRCUMFERENCE = 2 * Math.PI * 52;
-      $("#rf").style.strokeDasharray = CIRCUMFERENCE.toFixed(1);
-      let totalSec = 25 * 60;
-      let remSec = totalSec;
-      let timerId = null;
-
-      function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
-
-      function updateTimerButtonLabel() {
-        const running = Boolean(timerId);
-        $("#tgo").textContent = running
-          ? lang === "en"
-            ? "Pause"
-            : "ផ្អាក"
-          : lang === "en"
-            ? "Start"
-            : "ចាប់ផ្តើម";
-      }
-
-      function renderTimer() {
-        $("#tface").textContent = formatTime(remSec);
-        const ratio = totalSec > 0 ? remSec / totalSec : 0;
-        $("#rf").style.strokeDashoffset = (CIRCUMFERENCE * (1 - ratio)).toFixed(
-          1,
-        );
-        updateTimerButtonLabel();
-      }
-
-      function setTimerMinutes(mins) {
-        const clamped = Math.max(1, Math.min(180, Number(mins) || 25));
-        clearInterval(timerId);
-        timerId = null;
-        totalSec = clamped * 60;
-        remSec = totalSec;
-        $("#tc").value = clamped;
-        $("#tmsg").textContent = "";
-        document.querySelectorAll(".pre .chip").forEach((c) => {
-          c.classList.toggle("active", Number(c.dataset.m) === clamped);
-        });
-        renderTimer();
-      }
-
-      document.querySelectorAll(".pre .chip").forEach((chip) => {
-        chip.onclick = () => setTimerMinutes(chip.dataset.m);
+      document.querySelectorAll(".themeb").forEach(function (b) {
+        b.onclick = function () {
+          var d =
+            R.dataset.theme == "dark" ||
+            (R.dataset.theme != "light" &&
+              matchMedia("(prefers-color-scheme:dark)").matches);
+          R.dataset.theme = d ? "light" : "dark";
+          document.querySelectorAll(".themeb").forEach(function (x) {
+            x.textContent = d ? "🌙" : "☀️";
+          });
+        };
       });
-      $("#tc").addEventListener("change", () =>
-        setTimerMinutes($("#tc").value),
-      );
-
-      $("#tgo").onclick = () => {
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-          renderTimer();
-          return;
-        }
-        if (remSec <= 0) remSec = totalSec;
-        $("#tmsg").textContent =
-          lang === "en"
-            ? "Stay focused—you got this!"
-            : "ផ្តោតអារម្មណ៍—អ្នកអាចធ្វើបាន!";
-        timerId = setInterval(() => {
-          remSec -= 1;
-          if (remSec <= 0) {
-            remSec = 0;
-            clearInterval(timerId);
-            timerId = null;
-            $("#tmsg").textContent =
-              lang === "en"
-                ? "Session complete! Take a short break."
-                : "ចប់វគ្គសិក្សា! សម្រាកបន្តិចសិន។";
-          }
-          renderTimer();
-        }, 1000);
-        renderTimer();
+      $("#dlb").onclick = function () {
+        $("#mod").classList.add("on");
       };
-
-      $("#trs").onclick = () => setTimerMinutes($("#tc").value);
-      renderTimer();
-
-      const STORAGE_POSTS = "sp_community_posts";
-      function getPosts() {
+      $("#mc").onclick = function () {
+        $("#mod").classList.remove("on");
+      };
+      document.querySelectorAll(".opt").forEach(function (b) {
+        b.onclick = function () {
+          var ok = b.dataset.a == "1";
+          var r = $("#res");
+          r.className = ok ? "ok" : "no";
+          r.textContent = ok
+            ? lang == "en"
+              ? "Correct! 2x = 6, so x = 3."
+              : "ត្រឹមត្រូវ! 2x = 6 ដូច្នេះ x = 3។"
+            : lang == "en"
+              ? "Not quite, try again."
+              : "មិនទាន់ត្រឹមត្រូវ សូមសាកល្បងម្ដងទៀត។";
+        };
+      });
+      function T(a, b) {
+        return lang == "en" ? a : b;
+      }
+      function E(t, c, x) {
+        var e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      }
+      var tm = { tot: 1500, left: 1500, end: 0, run: false, k: "idle", id: 0 },
+        C = 326.7;
+      var msgs = {
+        idle: [
+          "Pick a time and start studying!",
+          "ជ្រើសរើសពេលវេលា ហើយចាប់ផ្តើមរៀន!",
+        ],
+        run: ["Stay focused, you can do it!", "ផ្តោតអារម្មណ៍ អ្នកធ្វើបាន!"],
+        pause: ["Paused", "ផ្អាក"],
+        done: [
+          "Great job! Take a short break 🎉",
+          "ពូកែណាស់! សម្រាកបន្តិចទៅ 🎉",
+        ],
+      };
+      function fmt(s) {
+        s = Math.max(0, Math.ceil(s));
+        return (
+          String(Math.floor(s / 60)).padStart(2, "0") +
+          ":" +
+          String(s % 60).padStart(2, "0")
+        );
+      }
+      function tdraw() {
+        $("#tface").textContent = fmt(tm.left);
+        $("#rf").style.strokeDashoffset =
+          C * (1 - (tm.tot ? tm.left / tm.tot : 0));
+      }
+      function tui() {
+        $("#tmsg").textContent = msgs[tm.k][lang == "en" ? 0 : 1];
+        $("#tgo").textContent = tm.run
+          ? T("Pause", "ផ្អាក")
+          : tm.k == "pause"
+            ? T("Resume", "បន្ត")
+            : T("Start", "ចាប់ផ្តើម");
+      }
+      function tset(m) {
+        m = Math.min(180, Math.max(1, parseInt(m) || 25));
+        clearInterval(tm.id);
+        tm.run = false;
+        tm.tot = tm.left = m * 60;
+        tm.k = "idle";
+        $("#tc").value = m;
+        tdraw();
+        tui();
+      }
+      function chime() {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_POSTS) || "[]");
-        } catch {
-          return [];
+          var a = new (window.AudioContext || window.webkitAudioContext)();
+          [0, 0.35].forEach(function (d, i) {
+            var o = a.createOscillator(),
+              g = a.createGain();
+            o.frequency.value = i ? 880 : 660;
+            g.gain.value = 0.15;
+            o.connect(g);
+            g.connect(a.destination);
+            o.start(a.currentTime + d);
+            o.stop(a.currentTime + d + 0.25);
+          });
+        } catch (e) {}
+      }
+      function tick() {
+        tm.left = (tm.end - Date.now()) / 1000;
+        if (tm.left <= 0) {
+          tm.left = 0;
+          clearInterval(tm.id);
+          tm.run = false;
+          tm.k = "done";
+          chime();
         }
+        tdraw();
+        tui();
       }
-      function savePosts(list) {
-        localStorage.setItem(STORAGE_POSTS, JSON.stringify(list));
-      }
-
-      function renderFeed() {
-        const feed = $("#feed");
-        const posts = getPosts();
-        feed.innerHTML = "";
-        posts.forEach((p) => {
-          const item = document.createElement("div");
-          item.className = "post-item";
-
-          const meta = document.createElement("div");
-          meta.className = "post-meta";
-
-          const author = document.createElement("b");
-          author.textContent = p.name || (lang === "en" ? "Student" : "សិស្ស");
-
-          const tag = document.createElement("span");
-          tag.className = "tag";
-          tag.textContent = p.topic;
-
-          meta.append(author, tag);
-
-          const body = document.createElement("p");
-          body.textContent = p.text;
-
-          item.append(meta, body);
-          feed.appendChild(item);
-        });
-      }
-
-      $("#cp").onclick = () => {
-        const text = $("#cx").value.trim();
-        if (!text) return;
-        const posts = getPosts();
-        posts.unshift({
-          name: $("#cn").value.trim() || (lang === "en" ? "Student" : "សិស្ស"),
-          topic: $("#cg").value,
-          text,
-        });
-        savePosts(posts.slice(0, 20));
-        $("#cx").value = "";
-        renderFeed();
+      $("#tgo").onclick = function () {
+        if (tm.run) {
+          clearInterval(tm.id);
+          tm.run = false;
+          tm.k = "pause";
+        } else {
+          if (tm.left <= 0) tset($("#tc").value);
+          tm.end = Date.now() + tm.left * 1000;
+          tm.run = true;
+          tm.k = "run";
+          tm.id = setInterval(tick, 250);
+        }
+        tui();
       };
+      $("#trs").onclick = function () {
+        tset($("#tc").value);
+      };
+      $("#tc").onchange = function () {
+        tset(this.value);
+      };
+      document.querySelectorAll("[data-m]").forEach(function (b) {
+        b.onclick = function () {
+          tset(b.dataset.m);
+        };
+      });
+      var tagKm = {
+        "Grade 12": "ថ្នាក់ទី១២",
+        Scholarship: "អាហារូបករណ៍",
+        CV: "CV",
+        Jobs: "ការងារ",
+        General: "ទូទៅ",
+      };
+      var posts = [
+        {
+          n: "Sreyleak",
+          g: "Grade 12",
+          t: "2h",
+          x: "Any tips for Physics chapter 3? I keep forgetting the formulas.",
+          l: 4,
+          r: [
+            {
+              n: "Dara",
+              x: "Make a one-page formula sheet and read it every morning.",
+            },
+          ],
+        },
+        {
+          n: "Vuthy",
+          g: "Scholarship",
+          t: "1d",
+          x: "Does anyone know which documents are needed for a Master scholarship?",
+          l: 2,
+          r: [],
+        },
+        {
+          n: "Malis",
+          g: "CV",
+          t: "2d",
+          x: "Fresh graduate here. Should I put a photo on my CV?",
+          l: 6,
+          r: [{ n: "Sokha", x: "Check what the job post asks for." }],
+        },
+      ];
+      function nick() {
+        return $("#cn").value.trim() || T("Guest", "ភ្ញៀវ");
+      }
+      function feed() {
+        var f = $("#feed");
+        f.textContent = "";
+        posts.forEach(function (p) {
+          var c = E("div", "card"),
+            h = E("div", "m", p.n + " · " + p.t + " · ");
+          h.appendChild(E("span", "tag", T(p.g, tagKm[p.g])));
+          c.appendChild(h);
+          c.appendChild(E("p", "", p.x));
+          var a = E("div", "acts"),
+            lk = E("button", "chip", "👍 " + p.l),
+            rp = E("button", "chip", T("Reply", "ឆ្លើយតប")),
+            rt = E(
+              "button",
+              "chip",
+              p.rep
+                ? T("Reported ✓", "បានរាយការណ៍ ✓")
+                : T("Report", "រាយការណ៍"),
+            );
+          lk.onclick = function () {
+            p.liked = !p.liked;
+            p.l += p.liked ? 1 : -1;
+            feed();
+          };
+          rt.onclick = function () {
+            p.rep = true;
+            feed();
+          };
+          rp.onclick = function () {
+            p.open = !p.open;
+            feed();
+          };
+          a.append(lk, rp, rt);
+          c.appendChild(a);
+          p.r.forEach(function (r) {
+            var d = E("div", "rp");
+            d.appendChild(E("b", "", r.n + ": "));
+            d.appendChild(document.createTextNode(r.x));
+            c.appendChild(d);
+          });
+          if (p.open) {
+            var box = E("div", "rbox"),
+              ri = E("input"),
+              sb = E("button", "btn", T("Send", "ផ្ញើ"));
+            ri.maxLength = 200;
+            ri.placeholder = T("Write a reply…", "សរសេរចម្លើយ…");
+            sb.onclick = function () {
+              var v = ri.value.trim();
+              if (v) {
+                p.r.push({ n: nick(), x: v });
+                p.open = false;
+                feed();
+              }
+            };
+            box.append(ri, sb);
+            c.appendChild(box);
+          }
+          f.appendChild(c);
+        });
+      }
+      $("#cp").onclick = function () {
+        var v = $("#cx").value.trim();
+        if (!v) return;
+        posts.unshift({
+          n: nick(),
+          g: $("#cg").value,
+          t: T("just now", "ឥឡូវនេះ"),
+          x: v,
+          l: 0,
+          r: [],
+        });
+        $("#cx").value = "";
+        feed();
+      };
+      function ui() {
+        dash();
+        $("#cn").placeholder = T("Your nickname", "ឈ្មោះហៅក្រៅរបស់អ្នក");
+        $("#cx").placeholder = T(
+          "Write something kind and helpful…",
+          "សរសេរអ្វីមួយដែលសុភាព និងមានប្រយោជន៍…",
+        );
+        document.querySelectorAll("#cg option").forEach(function (o) {
+          o.textContent = T(o.value, tagKm[o.value]);
+        });
+        tui();
+        feed();
+      }
+      function ymd(d) {
+        return (
+          d.getFullYear() +
+          "-" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(d.getDate()).padStart(2, "0")
+        );
+      }
+      var now = new Date(),
+        cy = now.getFullYear(),
+        cm = now.getMonth(),
+        sel = ymd(now);
+      function off(n) {
+        var d = new Date();
+        d.setDate(d.getDate() + n);
+        return ymd(d);
+      }
+      var tasks = [
+        { d: off(0), x: "Review Math chapter 2", done: true },
+        { d: off(0), x: "Practice 3 English questions", done: false },
+        { d: off(1), x: "Update my CV", done: false },
+        { d: off(3), x: "Prepare scholarship documents", done: false },
+      ];
+      var friends = [
+        ["Sreyleak", "Grade 12"],
+        ["Dara", "Student"],
+        ["Vuthy", "Fresh grad"],
+      ];
+      var apps = [
+        { y: "Job", t: "Junior Accountant", d: "2026-12-20" },
+        {
+          y: "Scholarship",
+          t: "Example Government Scholarship",
+          d: "2027-01-30",
+        },
+      ];
+      var evs = [
+        ["Mock exam: Math", "ប្រឡងសាកល្បង៖ គណិតវិទ្យា", "15 Dec · 09:00"],
+        ["Scholarship deadline", "ថ្ងៃផុតកំណត់អាហារូបករណ៍", "30 Jan"],
+        ["Study group", "ក្រុមសិក្សា", "Fri · 19:00"],
+      ];
+      var MN = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ],
+        MK = [
+          "មករា",
+          "កុម្ភៈ",
+          "មីនា",
+          "មេសា",
+          "ឧសភា",
+          "មិថុនា",
+          "កក្កដា",
+          "សីហា",
+          "កញ្ញា",
+          "តុលា",
+          "វិច្ឆិកា",
+          "ធ្នូ",
+        ],
+        WE = ["M", "T", "W", "T", "F", "S", "S"],
+        WK = ["ច", "អ", "ព", "ព្រ", "សុ", "ស", "អា"];
+      function ring(i, p, c) {
+        var r = $("#r" + i);
+        r.style.stroke = c;
+        r.style.strokeDashoffset = 238.76 * (1 - p / 100);
+        $("#r" + i + "t").textContent = p + "%";
+      }
+      function rings() {
+        var d = tasks.filter(function (t) {
+          return t.done;
+        }).length;
+        ring(1, 60, "#c9dc9e");
+        ring(
+          2,
+          tasks.length ? Math.round((100 * d) / tasks.length) : 0,
+          "#f7dde1",
+        );
+        ring(3, 75, "#fbf8e3");
+      }
+      function cal() {
+        var c = $("#cal");
+        c.textContent = "";
+        var h = E("div", "ch"),
+          pb = E("button", "chip", "‹"),
+          nb = E("button", "chip", "›");
+        pb.onclick = function () {
+          cm--;
+          if (cm < 0) {
+            cm = 11;
+            cy--;
+          }
+          cal();
+        };
+        nb.onclick = function () {
+          cm++;
+          if (cm > 11) {
+            cm = 0;
+            cy++;
+          }
+          cal();
+        };
+        h.append(pb, E("b", "", T(MN[cm], MK[cm]) + " " + cy), nb);
+        c.appendChild(h);
+        var g = E("div", "cg");
+        (lang == "en" ? WE : WK).forEach(function (w) {
+          g.appendChild(E("span", "wd", w));
+        });
+        var o = (new Date(cy, cm, 1).getDay() + 6) % 7,
+          n = new Date(cy, cm + 1, 0).getDate();
+        for (var i = 0; i < o; i++) g.appendChild(E("span"));
+        for (var d = 1; d <= n; d++) {
+          (function (d) {
+            var k =
+                cy +
+                "-" +
+                String(cm + 1).padStart(2, "0") +
+                "-" +
+                String(d).padStart(2, "0"),
+              b = E("button", "dy", d);
+            if (k == ymd(now)) b.classList.add("td");
+            if (k == sel) b.classList.add("sl");
+            if (
+              tasks.some(function (t) {
+                return t.d == k;
+              })
+            )
+              b.classList.add("hs");
+            b.onclick = function () {
+              sel = k;
+              cal();
+              tl();
+            };
+            g.appendChild(b);
+          })(d);
+        }
+        c.appendChild(g);
+      }
+      function tl() {
+        var l = $("#tl");
+        l.textContent = "";
+        $("#sd").textContent = sel;
+        var a = tasks.filter(function (t) {
+          return t.d == sel;
+        });
+        if (!a.length)
+          l.appendChild(
+            E(
+              "p",
+              "m",
+              T("No tasks for this day.", "គ្មានកិច្ចការសម្រាប់ថ្ងៃនេះទេ។"),
+            ),
+          );
+        a.forEach(function (t) {
+          var r = E("div", "tk"),
+            cb = E("button", "chip", t.done ? "✓" : "○"),
+            x = E("span", t.done ? "dn" : "", t.x),
+            dl = E("button", "chip", "×");
+          cb.onclick = function () {
+            t.done = !t.done;
+            tl();
+            rings();
+          };
+          dl.onclick = function () {
+            tasks = tasks.filter(function (y) {
+              return y != t;
+            });
+            cal();
+            tl();
+            rings();
+          };
+          r.append(cb, x, dl);
+          l.appendChild(r);
+        });
+      }
+      function addT() {
+        var v = $("#ti").value.trim();
+        if (!v) return;
+        tasks.push({ d: sel, x: v, done: false });
+        $("#ti").value = "";
+        cal();
+        tl();
+        rings();
+      }
+      $("#ta").onclick = addT;
+      $("#ti").addEventListener("keydown", function (e) {
+        if (e.key == "Enter") addT();
+      });
+      function fl() {
+        var l = $("#fl");
+        l.textContent = "";
+        friends.forEach(function (f, i) {
+          var r = E("div", "frd"),
+            n = E("div");
+          n.append(E("b", "", f[0]), E("small", "", f[1]));
+          var x = E("button", "chip", "×");
+          x.setAttribute("aria-label", "remove");
+          x.onclick = function () {
+            friends.splice(i, 1);
+            fl();
+          };
+          r.append(E("span", "av2", f[0].charAt(0).toUpperCase()), n, x);
+          l.appendChild(r);
+        });
+      }
+      $("#fa").onclick = function () {
+        var v = $("#fi").value.trim();
+        if (v) {
+          friends.push([v, T("New friend", "មិត្តថ្មី")]);
+          $("#fi").value = "";
+          fl();
+        }
+      };
+      function el() {
+        var l = $("#el");
+        l.textContent = "";
+        evs.forEach(function (e) {
+          var r = E("div", "evi"),
+            n = E("div");
+          n.append(E("b", "", T(e[0], e[1])), E("small", "", e[2]));
+          r.append(E("span", "", "📅"), n);
+          l.appendChild(r);
+        });
+      }
+      function pl() {
+        var l = $("#pl");
+        l.textContent = "";
+        if (!apps.length)
+          l.appendChild(
+            E("p", "m", T("Nothing pending 🎉", "គ្មានអ្វីរង់ចាំទេ 🎉")),
+          );
+        apps.forEach(function (a) {
+          var r = E("div", "pd"),
+            n = E("div");
+          n.append(
+            E("b", "", a.t),
+            E(
+              "small",
+              "",
+              T(a.y, a.y == "Job" ? "ការងារ" : "អាហារូបករណ៍") +
+                " · " +
+                T("Deadline", "ថ្ងៃផុតកំណត់") +
+                ": " +
+                (a.d || "-"),
+            ),
+          );
+          var b = E("button", "chip", T("Done ✓", "រួចរាល់ ✓"));
+          b.onclick = function () {
+            apps = apps.filter(function (y) {
+              return y != a;
+            });
+            pl();
+          };
+          r.append(E("span", "", a.y == "Job" ? "💼" : "🏆"), n, b);
+          l.appendChild(r);
+        });
+      }
+      $("#pa").onclick = function () {
+        var v = $("#at").value.trim();
+        if (!v) return;
+        apps.push({ y: $("#ay").value, t: v, d: $("#ad").value });
+        $("#at").value = "";
+        pl();
+      };
+      $("#bl").onclick = function (e) {
+        $("#np").classList.toggle("on");
+        e.stopPropagation();
+      };
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".np")) $("#np").classList.remove("on");
+      });
+      var keys = {
+        home: ["dash", "home", "ផ្ទាំង"],
+        cv: ["cv", "resume", "បង្កើត"],
+        grade12: ["grade", "exam", "quiz", "timer", "study", "ថ្នាក់", "ប្រឡង"],
+        jobs: ["job", "work", "ការងារ"],
+        scholarships: ["scholar", "អាហារូបករណ៍"],
+        community: ["community", "friend", "chat", "សហគមន៍"],
+        contact: ["contact", "ទំនាក់ទំនង"],
+      };
+      $("#q").addEventListener("keydown", function (e) {
+        if (e.key != "Enter") return;
+        var v = this.value.trim().toLowerCase();
+        if (!v) return;
+        for (var k in keys)
+          if (
+            keys[k].some(function (w) {
+              return v.indexOf(w) >= 0 || w.indexOf(v) == 0;
+            })
+          )
+            return go(k);
+      });
+      function dash() {
+        var n = nick();
+        $("#hello").textContent = T("Hello, " + n + "!", "សួស្តី " + n + "!");
+        $("#sn").textContent = n;
 
-      // 0 = stickwoman for 10s, then 1 = stickman for 10s in the exact same position
-      let turn = 0;
-      setInterval(() => {
-        turn = 1 - turn;
-        $("#wg").classList.toggle("talk", turn === 0);
-        $("#wb").classList.toggle("talk", turn === 1);
-      }, 10000);
+        var savedUser =
+          JSON.parse(localStorage.getItem("studypath_user") || "null") || {};
+        if ($("#av")) {
+          if (savedUser.avatar) {
+            $("#av").innerHTML =
+              '<img src="' +
+              savedUser.avatar +
+              '" alt="' +
+              n +
+              '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />';
+          } else {
+            $("#av").textContent = n.charAt(0).toUpperCase();
+          }
+        }
+        if ($("#srole"))
+          $("#srole").textContent = savedUser.role || T("Student", "និស្សិត");
 
-      const initialHash = location.hash.slice(1);
-      if (names[initialHash]) view = initialHash;
+        $("#q").placeholder = T("Search…", "ស្វែងរក…");
+        $("#fi").placeholder = T("Friend’s nickname", "ឈ្មោះហៅក្រៅរបស់មិត្ត");
+        $("#ti").placeholder = T("Add a task…", "បន្ថែមកិច្ចការ…");
+        $("#at").placeholder = T(
+          "Job or scholarship name",
+          "ឈ្មោះការងារ ឬអាហារូបករណ៍",
+        );
+        var o = $("#ay").options;
+        o[0].textContent = T("Job", "ការងារ");
+        o[1].textContent = T("Scholarship", "អាហារូបករណ៍");
+        $("#np").innerHTML = "";
+        var np = $("#np");
+        np.append(
+          E("b", "", T("Notifications", "ការជូនដំណឹង")),
+          E(
+            "p",
+            "m",
+            T(
+              "Sample only. Real notifications come later.",
+              "គំរូប៉ុណ្ណោះ។ ការជូនដំណឹងពិតនឹងមកក្រោយ។",
+            ),
+          ),
+          E(
+            "p",
+            "",
+            T(
+              "📅 Scholarship deadline in 14 days",
+              "📅 អាហារូបករណ៍ផុតកំណត់ក្នុង ១៤ថ្ងៃ",
+            ),
+          ),
+          E(
+            "p",
+            "",
+            T(
+              "👥 Dara sent you a friend request",
+              "👥 Dara បានផ្ញើសំណើមិត្តភក្តិ",
+            ),
+          ),
+        );
+        rings();
+        cal();
+        tl();
+        fl();
+        el();
+        pl();
+      }
+      tset(25);
+      $("#cn").value = "Sophia";
+      $("#cn").addEventListener("input", dash);
+      var h = location.hash.slice(1);
+      if (names[h]) view = h;
       paint();
     </script>
   </body>

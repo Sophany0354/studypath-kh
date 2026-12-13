@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>StudyPath KH — Profile</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans+Khmer:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      if (localStorage.getItem("studypath_logged_in") !== "true") {
+        window.location.href = "auth.html";
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #f7dde1;
+        --win: #fbf8e3;
+        --card: #f1eef7;
+        --ink: #2a2a2a;
+        --muted: #6b6b6b;
+        --accent: #8b7aa8;
+        --sage: #c9dc9e;
+        --soft-border: rgba(139, 122, 168, 0.22);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Quicksand", "Noto Sans Khmer", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 860px;
+        background: var(--win);
+        border: 1px solid var(--soft-border);
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(42, 42, 42, 0.08);
+        padding: 32px;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      .top-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        background: var(--card);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.05);
+        transition:
+          transform 0.15s ease,
+          background 0.2s ease;
+      }
+
+      .back-link:hover {
+        background: var(--sage);
+        transform: translateY(-1px);
+      }
+
+      .brand-pill {
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        box-shadow: 0 3px 12px rgba(42, 42, 42, 0.05);
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        background: var(--card);
+        border-radius: 20px;
+        padding: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
+        flex-wrap: wrap;
+      }
+
+      .hero-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .avatar-circle {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        font-weight: 700;
+        flex: none;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(139, 122, 168, 0.3);
+      }
+
+      .avatar-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .hero p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .avatar-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .btn-pill {
+        padding: 9px 14px;
+        background: #ffffff;
+        color: var(--ink);
+        border: 1px solid var(--soft-border);
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          transform 0.15s ease;
+      }
+
+      .btn-pill:hover {
+        background: var(--sage);
+        transform: translateY(-1px);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+
+      .box {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
+      }
+
+      .box h2 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .detail-item {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        border: 1px solid var(--soft-border);
+      }
+
+      .detail-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .detail-item small {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .detail-item strong {
+        font-size: 14px;
+        color: var(--ink);
+      }
+
+      .form-group {
+        margin-bottom: 14px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--soft-border);
+        border-radius: 14px;
+        background: #ffffff;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.03);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(139, 122, 168, 0.15);
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .btn-save {
+        flex: 1;
+        min-width: 140px;
+        padding: 12px 18px;
+        background: var(--sage);
+        color: var(--ink);
+        border: none;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(154, 179, 102, 0.32);
+        transition:
+          transform 0.15s ease,
+          background 0.2s ease;
+      }
+
+      .btn-save:hover {
+        background: #bdd48b;
+        transform: translateY(-1px);
+      }
+
+      .btn-logout {
+        padding: 12px 18px;
+        background: #ffffff;
+        color: var(--ink);
+        border: 1px solid var(--soft-border);
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .btn-logout:hover {
+        background: #f7dde1;
+      }
+
+      .saved-msg {
+        display: none;
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #2e7d5b;
+      }
+
+      /* 24h Story Section */
+      .story-section {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.04);
+      }
+
+      .story-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+
+      .story-header small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .story-composer {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        margin-bottom: 18px;
+        align-items: start;
+      }
+
+      .story-list {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+
+      .story-card {
+        width: 136px;
+        min-height: 170px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 2px solid var(--accent);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        flex: none;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(42, 42, 42, 0.05);
+        transition: transform 0.15s ease;
+      }
+
+      .story-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .story-thumb {
+        width: 100%;
+        height: 92px;
+        border-radius: 12px;
+        object-fit: cover;
+        background: var(--bg);
+        margin-bottom: 8px;
+      }
+
+      .story-text-preview {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.35;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+      }
+
+      .story-meta {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .story-del {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink);
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      /* Story Viewer Modal */
+      .story-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(42, 42, 42, 0.55);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 999;
+      }
+
+      .story-modal.open {
+        display: flex;
+      }
+
+      .story-modal-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--win);
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      }
+
+      .story-modal-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .story-modal-img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 16px;
+        margin-bottom: 12px;
+      }
+
+      .story-modal-caption {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          padding: 20px;
+        }
+        .grid,
+        .story-composer {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="top-bar">
+        <a class="back-link" href="demo.html#home">
+          ←
+          <span data-en="Back to Dashboard" data-km="ត្រឡប់ទៅផ្ទាំងគ្រប់គ្រង"
+            >Back to Dashboard</span
+          >
+        </a>
+        <div class="top-right">
+          <button
+            type="button"
+            class="btn-pill"
+            id="langBtn"
+            onclick="toggleProfileLang()"
+          >
+            ខ្មែរ / EN
+          </button>
+          <div
+            class="brand-pill"
+            data-en="StudyPath KH • Profile"
+            data-km="StudyPath KH • ប្រវត្តិរូប"
+          >
+            StudyPath KH • Profile
+          </div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-left">
+          <div class="avatar-circle" id="pfAvatar">S</div>
+          <div>
+            <h1 id="pfHeading">Sophany</h1>
+            <p id="pfSubRole">Student</p>
+          </div>
+        </div>
+
+        <div class="avatar-actions">
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+          <button
+            type="button"
+            class="btn-pill"
+            onclick="document.getElementById('avatarInput').click()"
+            data-en="Upload Profile Photo"
+            data-km="បញ្ចូលរូបភាពប្រវត្តិរូប"
+          >
+            Upload Profile Photo
+          </button>
+          <button
+            type="button"
+            class="btn-pill"
+            id="removeAvatarBtn"
+            onclick="removeAvatar()"
+            data-en="Use Initial"
+            data-km="ប្រើអក្សរដើម"
+          >
+            Use Initial
+          </button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <h2 data-en="Personal details" data-km="ព័ត៌មានផ្ទាល់ខ្លួន">
+            Personal details
+          </h2>
+          <div class="detail-item">
+            <small data-en="Display Name" data-km="ឈ្មោះបង្ហាញ"
+              >Display Name</small
+            >
+            <strong id="pfNameVal">Sophany</strong>
+          </div>
+          <div class="detail-item">
+            <small data-en="Email Address" data-km="អាសយដ្ឋានអ៊ីមែល"
+              >Email Address</small
+            >
+            <strong id="pfEmailVal">—</strong>
+          </div>
+          <div class="detail-item">
+            <small data-en="Current Status" data-km="ស្ថានភាពបច្ចុប្បន្ន"
+              >Current Status</small
+            >
+            <strong id="pfRoleVal">Student</strong>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2 data-en="Edit profile" data-km="កែសម្រួលប្រវត្តិរូប">
+            Edit profile
+          </h2>
+          <form id="profileForm" onsubmit="saveProfile(event)">
+            <div class="form-group">
+              <label for="editName" data-en="Display Name" data-km="ឈ្មោះបង្ហាញ"
+                >Display Name</label
+              >
+              <input type="text" id="editName" maxlength="20" required />
+            </div>
+            <div class="form-group">
+              <label
+                for="editRole"
+                data-en="Current Status"
+                data-km="ស្ថានភាពបច្ចុប្បន្ន"
+                >Current Status</label
+              >
+              <select id="editRole">
+                <option
+                  value="Grade 12 Student"
+                  data-en="Grade 12 Student"
+                  data-km="សិស្សថ្នាក់ទី ១២"
+                >
+                  Grade 12 Student
+                </option>
+                <option
+                  value="University Student"
+                  data-en="University Student"
+                  data-km="និស្សិតសាកលវិទ្យាល័យ"
+                >
+                  University Student
+                </option>
+                <option
+                  value="Fresh Grad"
+                  data-en="Fresh Grad"
+                  data-km="ទើបបញ្ចប់ការសិក្សា"
+                >
+                  Fresh Grad
+                </option>
+                <option value="Student" data-en="Student" data-km="និស្សិត">
+                  Student
+                </option>
+              </select>
+            </div>
+            <div class="actions">
+              <button
+                type="submit"
+                class="btn-save"
+                data-en="Save Changes"
+                data-km="រក្សាទុកការផ្លាស់ប្តូរ"
+              >
+                Save Changes
+              </button>
+              <button
+                type="button"
+                class="btn-logout"
+                onclick="logout()"
+                data-en="Log Out"
+                data-km="ចាកចេញ"
+              >
+                Log Out
+              </button>
+            </div>
+            <div
+              class="saved-msg"
+              id="savedMsg"
+              data-en="Saved! Returning to dashboard..."
+              data-km="បានរក្សាទុក! កំពុងត្រឡប់ទៅផ្ទាំងគ្រប់គ្រង..."
+            >
+              Saved! Returning to dashboard...
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="story-section">
+        <div class="story-header">
+          <h2 data-en="24-Hour Story" data-km="រឿង ២៤ ម៉ោង">24-Hour Story</h2>
+          <small
+            data-en="Stories disappear automatically after 24 hours"
+            data-km="រឿងនឹងបាត់ដោយស្វ័យប្រវត្តិបន្ទាប់ពី ២៤ ម៉ោង"
+          >
+            Stories disappear automatically after 24 hours
+          </small>
+        </div>
+
+        <form class="story-composer" onsubmit="addStory(event)">
+          <div>
+            <div class="form-group">
+              <label
+                for="storyCaption"
+                data-en="Story note or caption"
+                data-km="កំណត់ចំណាំ ឬចំណងជើងរឿង"
+              >
+                Story note or caption
+              </label>
+              <textarea
+                id="storyCaption"
+                maxlength="160"
+                placeholder="What are you studying or sharing today?"
+              ></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom: 0">
+              <label
+                for="storyPhoto"
+                data-en="Story photo (optional)"
+                data-km="រូបភាពរឿង (ស្រេចចិត្ត)"
+              >
+                Story photo (optional)
+              </label>
+              <input type="file" id="storyPhoto" accept="image/*" />
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="btn-save"
+            style="align-self: end"
+            data-en="Post Story"
+            data-km="បង្ហោះរឿង"
+          >
+            Post Story
+          </button>
+        </form>
+
+        <div class="story-list" id="storyList"></div>
+      </div>
+    </div>
+
+    <div class="story-modal" id="storyModal" onclick="closeStoryModal(event)">
+      <div class="story-modal-card" onclick="event.stopPropagation()">
+        <div class="story-modal-top">
+          <strong id="modalStoryAuthor">Sophany</strong>
+          <button
+            type="button"
+            class="btn-pill"
+            onclick="closeStoryModal()"
+            data-en="Close"
+            data-km="បិទ"
+          >
+            Close
+          </button>
+        </div>
+        <img
+          id="modalStoryImg"
+          class="story-modal-img"
+          alt="Story image"
+          style="display: none"
+        />
+        <div class="story-modal-caption" id="modalStoryText"></div>
+        <div class="story-meta" id="modalStoryTime"></div>
+      </div>
+    </div>
+
+    <script>
+      const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+      const STORIES_KEY = "studypath_stories_24h";
+      const LANG_KEY = "studypath_lang";
+
+      const ROLE_LABELS = {
+        "Grade 12 Student": { en: "Grade 12 Student", km: "សិស្សថ្នាក់ទី ១២" },
+        "University Student": {
+          en: "University Student",
+          km: "និស្សិតសាកលវិទ្យាល័យ",
+        },
+        "Fresh Grad": { en: "Fresh Grad", km: "ទើបបញ្ចប់ការសិក្សា" },
+        Student: { en: "Student", km: "និស្សិត" },
+      };
+
+      function getSavedLang() {
+        const direct =
+          localStorage.getItem(LANG_KEY) || localStorage.getItem("lang");
+        if (direct === "km" || direct === "en") return direct;
+        try {
+          const u = JSON.parse(
+            localStorage.getItem("studypath_user") || "null",
+          );
+          if (u && (u.lang === "km" || u.lang === "en")) return u.lang;
+        } catch (_) {}
+        return "en";
+      }
+
+      function formatRoleLabel(role, lang) {
+        const entry = ROLE_LABELS[role];
+        if (entry) return entry[lang] || entry.en;
+        return role || (lang === "km" ? "និស្សិត" : "Student");
+      }
+
+      function applyProfileLang() {
+        const lang = getSavedLang();
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll("[data-en][data-km]").forEach((el) => {
+          const val =
+            lang === "km"
+              ? el.getAttribute("data-km")
+              : el.getAttribute("data-en");
+          if (val) el.textContent = val;
+        });
+
+        const captionEl = document.getElementById("storyCaption");
+        if (captionEl) {
+          captionEl.placeholder =
+            lang === "km"
+              ? "តើថ្ងៃនេះអ្នកកំពុងសិក្សា ឬចែករំលែកអ្វីខ្លះ?"
+              : "What are you studying or sharing today?";
+        }
+
+        const langBtn = document.getElementById("langBtn");
+        if (langBtn) {
+          langBtn.textContent = lang === "km" ? "EN / ខ្មែរ" : "ខ្មែរ / EN";
+        }
+      }
+
+      function toggleProfileLang() {
+        const next = getSavedLang() === "km" ? "en" : "km";
+        localStorage.setItem(LANG_KEY, next);
+        loadProfile();
+        renderStories();
+      }
+
+      function resizeImageFile(file, maxSize, quality, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderAvatar(el, name, avatarData) {
+        const initial = (name || "S").charAt(0).toUpperCase() || "S";
+        if (avatarData) {
+          el.innerHTML = '<img src="' + avatarData + '" alt="' + name + '" />';
+        } else {
+          el.textContent = initial;
+        }
+      }
+
+      function loadProfile() {
+        applyProfileLang();
+        const lang = getSavedLang();
+        const user =
+          JSON.parse(localStorage.getItem("studypath_user") || "null") || {};
+        const name = (user.name || "Sophany").trim();
+        const email = user.email || "—";
+        const rawRole = user.role || "Student";
+        const displayRole = formatRoleLabel(rawRole, lang);
+
+        renderAvatar(
+          document.getElementById("pfAvatar"),
+          name,
+          user.avatar || "",
+        );
+        document.getElementById("pfHeading").textContent = name;
+        document.getElementById("pfSubRole").textContent = displayRole;
+        document.getElementById("pfNameVal").textContent = name;
+        document.getElementById("pfEmailVal").textContent = email;
+        document.getElementById("pfRoleVal").textContent = displayRole;
+
+        document.getElementById("editName").value = name;
+        const roleSelect = document.getElementById("editRole");
+        if ([...roleSelect.options].some((o) => o.value === rawRole)) {
+          roleSelect.value = rawRole;
+        } else {
+          roleSelect.value = "Student";
+        }
+      }
+
+      document
+        .getElementById("avatarInput")
+        .addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          resizeImageFile(file, 320, 0.82, function (dataUrl) {
+            const user =
+              JSON.parse(localStorage.getItem("studypath_user") || "null") ||
+              {};
+            user.avatar = dataUrl;
+            localStorage.setItem("studypath_user", JSON.stringify(user));
+            loadProfile();
+          });
+        });
+
+      function removeAvatar() {
+        const user =
+          JSON.parse(localStorage.getItem("studypath_user") || "null") || {};
+        delete user.avatar;
+        localStorage.setItem("studypath_user", JSON.stringify(user));
+        document.getElementById("avatarInput").value = "";
+        loadProfile();
+      }
+
+      function saveProfile(e) {
+        e.preventDefault();
+        const newName = document.getElementById("editName").value.trim();
+        const newRole = document.getElementById("editRole").value;
+        if (!newName) return;
+
+        const user =
+          JSON.parse(localStorage.getItem("studypath_user") || "null") || {};
+        user.name = newName;
+        user.role = newRole;
+        localStorage.setItem("studypath_user", JSON.stringify(user));
+        loadProfile();
+
+        const msg = document.getElementById("savedMsg");
+        msg.style.display = "block";
+        setTimeout(() => {
+          window.location.href = "demo.html#home";
+        }, 500);
+      }
+
+      function getActiveStories() {
+        const now = Date.now();
+        const raw = JSON.parse(localStorage.getItem(STORIES_KEY) || "[]");
+        const active = Array.isArray(raw)
+          ? raw.filter(
+              (s) => s && typeof s.expiresAt === "number" && s.expiresAt > now,
+            )
+          : [];
+        localStorage.setItem(STORIES_KEY, JSON.stringify(active));
+        return active;
+      }
+
+      function formatRemaining(expiresAt) {
+        const lang = getSavedLang();
+        const diffMs = Math.max(0, expiresAt - Date.now());
+        const hours = Math.floor(diffMs / (60 * 60 * 1000));
+        const mins = Math.floor((diffMs % (60 * 60 * 1000)) / (60 * 1000));
+        if (lang === "km") {
+          if (hours > 0) return "នៅសល់ " + hours + "ម៉ " + mins + "នាទី";
+          return "នៅសល់ " + Math.max(1, mins) + "នាទី";
+        }
+        if (hours > 0) return hours + "h " + mins + "m left";
+        return Math.max(1, mins) + "m left";
+      }
+
+      function renderStories() {
+        const lang = getSavedLang();
+        const listEl = document.getElementById("storyList");
+        const stories = getActiveStories();
+
+        if (!stories.length) {
+          listEl.innerHTML =
+            '<p class="story-meta" style="margin:0;">' +
+            (lang === "km"
+              ? "មិនទាន់មានរឿង ២៤ ម៉ោងសកម្មទេ។ បង្ហោះមួយនៅខាងលើ!"
+              : "No active 24-hour stories yet. Post one above!") +
+            "</p>";
+          return;
+        }
+
+        listEl.innerHTML = "";
+        stories.forEach((story) => {
+          const card = document.createElement("div");
+          card.className = "story-card";
+          card.onclick = () => openStoryModal(story);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "story-del";
+          delBtn.textContent = "×";
+          delBtn.title = lang === "km" ? "លុបរឿង" : "Delete story";
+          delBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            deleteStory(story.id);
+          };
+          card.appendChild(delBtn);
+
+          if (story.image) {
+            const img = document.createElement("img");
+            img.className = "story-thumb";
+            img.src = story.image;
+            img.alt = "Story";
+            card.appendChild(img);
+          }
+
+          const cap = document.createElement("div");
+          cap.className = "story-text-preview";
+          cap.textContent =
+            story.caption || (lang === "km" ? "រឿងរូបភាព" : "Photo story");
+          card.appendChild(cap);
+
+          const meta = document.createElement("div");
+          meta.className = "story-meta";
+          meta.textContent = formatRemaining(story.expiresAt);
+          card.appendChild(meta);
+
+          listEl.appendChild(card);
+        });
+      }
+
+      function saveStoryItem(caption, imageData) {
+        const user =
+          JSON.parse(localStorage.getItem("studypath_user") || "null") || {};
+        const author = (user.name || "Sophany").trim();
+        const now = Date.now();
+        const stories = getActiveStories();
+
+        stories.unshift({
+          id: "st_" + now + "_" + Math.random().toString(36).slice(2, 7),
+          author: author,
+          caption: caption,
+          image: imageData || "",
+          createdAt: now,
+          expiresAt: now + TWENTY_FOUR_HOURS_MS,
+        });
+
+        localStorage.setItem(STORIES_KEY, JSON.stringify(stories));
+        document.getElementById("storyCaption").value = "";
+        document.getElementById("storyPhoto").value = "";
+        renderStories();
+      }
+
+      function addStory(e) {
+        e.preventDefault();
+        const caption = document.getElementById("storyCaption").value.trim();
+        const fileInput = document.getElementById("storyPhoto");
+        const file = fileInput.files && fileInput.files[0];
+
+        if (!caption && !file) return;
+
+        if (file) {
+          resizeImageFile(file, 720, 0.8, function (dataUrl) {
+            saveStoryItem(caption, dataUrl);
+          });
+        } else {
+          saveStoryItem(caption, "");
+        }
+      }
+
+      function deleteStory(id) {
+        const remaining = getActiveStories().filter((s) => s.id !== id);
+        localStorage.setItem(STORIES_KEY, JSON.stringify(remaining));
+        renderStories();
+      }
+
+      function openStoryModal(story) {
+        document.getElementById("modalStoryAuthor").textContent =
+          story.author || "Sophany";
+        const imgEl = document.getElementById("modalStoryImg");
+        if (story.image) {
+          imgEl.src = story.image;
+          imgEl.style.display = "block";
+        } else {
+          imgEl.style.display = "none";
+        }
+        document.getElementById("modalStoryText").textContent =
+          story.caption || "";
+        document.getElementById("modalStoryTime").textContent = formatRemaining(
+          story.expiresAt,
+        );
+        document.getElementById("storyModal").classList.add("open");
+      }
+
+      function closeStoryModal() {
+        document.getElementById("storyModal").classList.remove("open");
+      }
+
+      function logout() {
+        localStorage.removeItem("studypath_logged_in");
+        window.location.href = "auth.html";
+      }
+
+      loadProfile();
+      renderStories();
+      setInterval(renderStories, 60000);
+    </script>
+  </body>
+</html>

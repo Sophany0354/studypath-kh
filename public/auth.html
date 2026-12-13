@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudyPath KH — Sign In & Sign Up</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans+Khmer:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7dde1;
+        --ground: #c9dc9e;
+        --win: #fbf8e3;
+        --card: #f1eef7;
+        --ink: #2a2a2a;
+        --muted: #6b6b6b;
+        --accent: #8b7aa8;
+        --sage: #c9dc9e;
+        --soft-border: rgba(139, 122, 168, 0.22);
+        --lamp-glow: rgba(201, 220, 158, 0.65);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Quicksand", "Noto Sans Khmer", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 920px;
+        background: var(--win);
+        border: 1px solid var(--soft-border);
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(42, 42, 42, 0.08);
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        overflow: hidden;
+      }
+
+      /* Left Illustration Panel */
+      .visual-side {
+        background: linear-gradient(180deg, #ece7f4 0%, #dce8c4 100%);
+        padding: 36px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        position: relative;
+        transition: background 0.35s ease;
+      }
+
+      .visual-side.lamp-off {
+        background: linear-gradient(180deg, #363341 0%, #2d2433 100%);
+        color: #f3ecf0;
+      }
+
+      .brand-badge {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        color: var(--ink);
+        border: none;
+        box-shadow: 0 4px 14px rgba(42, 42, 42, 0.06);
+        border-radius: 999px;
+        padding: 7px 18px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .lamp-wrap {
+        position: relative;
+        width: 200px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .lamp-beam {
+        position: absolute;
+        top: 78px;
+        width: 170px;
+        height: 130px;
+        background: radial-gradient(
+          ellipse at top,
+          var(--lamp-glow),
+          transparent 72%
+        );
+        clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+        transition: opacity 0.3s ease;
+      }
+
+      .visual-side.lamp-off .lamp-beam {
+        opacity: 0;
+      }
+
+      .lamp-hint {
+        font-size: 13px;
+        opacity: 0.75;
+        margin-top: 6px;
+      }
+
+      /* Right Form Panel */
+      .form-side {
+        padding: 38px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .header h1 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .header p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 22px;
+      }
+
+      /* Clean Pill Tabs (No Black Border) */
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--card);
+        border: none;
+        border-radius: 999px;
+        padding: 5px;
+        margin-bottom: 22px;
+      }
+
+      .tab-btn {
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: all 0.2s ease;
+      }
+
+      .tab-btn.active {
+        background: var(--sage);
+        color: var(--ink);
+        box-shadow: 0 3px 10px rgba(42, 42, 42, 0.06);
+      }
+
+      .form-group {
+        margin-bottom: 14px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--soft-border);
+        border-radius: 14px;
+        background: #ffffff;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        box-shadow: 0 2px 8px rgba(42, 42, 42, 0.03);
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(139, 122, 168, 0.15);
+      }
+
+      .row-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .row-between label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .row-between input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        box-shadow: none;
+        accent-color: var(--accent);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 13px;
+        background: var(--sage);
+        color: var(--ink);
+        border: none;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(154, 179, 102, 0.35);
+        transition:
+          transform 0.15s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #bdd48b;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(154, 179, 102, 0.45);
+      }
+
+      .error-msg {
+        color: #b9384f;
+        background: #fdecef;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        display: none;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      @media (max-width: 740px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        .visual-side {
+          padding: 24px;
+        }
+        .lamp-wrap {
+          height: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Left Study Lamp Side -->
+      <div class="visual-side" id="visualPanel">
+        <div class="brand-badge">StudyPath KH • ផ្លូវសិក្សា</div>
+
+        <div
+          class="lamp-wrap"
+          onclick="toggleLamp()"
+          title="Click lamp to toggle study light"
+        >
+          <div class="lamp-beam"></div>
+          <svg width="160" height="190" viewBox="0 0 160 190" fill="none">
+            <ellipse cx="80" cy="175" rx="34" ry="8" fill="#8b7aa8" />
+            <path
+              d="M80 172 L62 115 L76 62"
+              stroke="#6f6287"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <circle cx="62" cy="115" r="5" fill="#c9dc9e" />
+            <path d="M56 68 C56 44, 104 44, 104 68 Z" fill="#8b7aa8" />
+            <circle cx="80" cy="70" r="8" fill="#fff7b2" />
+            <line
+              x1="94"
+              y1="68"
+              x2="94"
+              y2="104"
+              stroke="#6f6287"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="94" cy="107" r="4" fill="#c9dc9e" />
+          </svg>
+        </div>
+
+        <div>
+          <strong>Your study & career companion</strong>
+          <p class="lamp-hint">Click the desk lamp to switch light</p>
+        </div>
+      </div>
+
+      <!-- Right Form Side -->
+      <div class="form-side">
+        <div class="header">
+          <h1 id="formTitle">Welcome back!</h1>
+          <p id="formSubtitle">Sign in to open your StudyPath KH dashboard</p>
+        </div>
+
+        <div class="tabs">
+          <button
+            type="button"
+            class="tab-btn active"
+            id="tabSignIn"
+            onclick="switchMode('signin')"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tabSignUp"
+            onclick="switchMode('signup')"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <div class="error-msg" id="errorBox"></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="signInForm" onsubmit="handleSignIn(event)">
+          <div class="form-group">
+            <label for="inName">Display Name</label>
+            <input
+              type="text"
+              id="inName"
+              placeholder="e.g. Sophany"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="inEmail">Email Address</label>
+            <input
+              type="email"
+              id="inEmail"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="inPass">Password</label>
+            <input
+              type="password"
+              id="inPass"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <div class="row-between">
+            <label><input type="checkbox" checked /> Remember me</label>
+            <span style="color: var(--muted)">Demo login ready</span>
+          </div>
+          <button type="submit" class="submit-btn">Sign In →</button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)">
+          <div class="form-group">
+            <label for="upName">Display Name</label>
+            <input
+              type="text"
+              id="upName"
+              placeholder="e.g. Sophany"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="upEmail">Email Address</label>
+            <input
+              type="email"
+              id="upEmail"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="upRole">Current Status</label>
+            <select id="upRole">
+              <option value="Grade 12 Student">Grade 12 Student</option>
+              <option value="University Student">University Student</option>
+              <option value="Fresh Grad">Fresh Grad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="upPass">Create Password</label>
+            <input
+              type="password"
+              id="upPass"
+              placeholder="At least 4 characters"
+              minlength="4"
+              required
+            />
+          </div>
+          <button type="submit" class="submit-btn">
+            Create Account & Enter →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function toggleLamp() {
+        document.getElementById("visualPanel").classList.toggle("lamp-off");
+      }
+
+      function switchMode(mode) {
+        const isSignIn = mode === "signin";
+        document
+          .getElementById("tabSignIn")
+          .classList.toggle("active", isSignIn);
+        document
+          .getElementById("tabSignUp")
+          .classList.toggle("active", !isSignIn);
+        document
+          .getElementById("signInForm")
+          .classList.toggle("hidden", !isSignIn);
+        document
+          .getElementById("signUpForm")
+          .classList.toggle("hidden", isSignIn);
+        document.getElementById("errorBox").style.display = "none";
+
+        document.getElementById("formTitle").textContent = isSignIn
+          ? "Welcome back!"
+          : "Create your account";
+        document.getElementById("formSubtitle").textContent = isSignIn
+          ? "Sign in to open your StudyPath KH dashboard"
+          : "Join StudyPath KH to track exams, CVs, and scholarships";
+      }
+
+      function handleSignUp(e) {
+        e.preventDefault();
+        const user = {
+          name: document.getElementById("upName").value.trim(),
+          email: document.getElementById("upEmail").value.trim().toLowerCase(),
+          role: document.getElementById("upRole").value,
+          password: document.getElementById("upPass").value,
+        };
+        localStorage.setItem("studypath_user", JSON.stringify(user));
+        localStorage.setItem("studypath_logged_in", "true");
+        window.location.href = "demo.html#home";
+      }
+
+      function handleSignIn(e) {
+        e.preventDefault();
+        const displayName = document.getElementById("inName").value.trim();
+        const inputEmail = document
+          .getElementById("inEmail")
+          .value.trim()
+          .toLowerCase();
+        const inputPass = document.getElementById("inPass").value;
+        const saved = JSON.parse(
+          localStorage.getItem("studypath_user") || "null",
+        );
+
+        if (saved && saved.password) {
+          if (saved.email !== inputEmail || saved.password !== inputPass) {
+            const err = document.getElementById("errorBox");
+            err.textContent = "Incorrect email or password.";
+            err.style.display = "block";
+            return;
+          }
+          saved.name = displayName;
+          localStorage.setItem("studypath_user", JSON.stringify(saved));
+        } else {
+          localStorage.setItem(
+            "studypath_user",
+            JSON.stringify({
+              name: displayName,
+              email: inputEmail,
+              role: "Student",
+            }),
+          );
+        }
+
+        localStorage.setItem("studypath_logged_in", "true");
+        window.location.href = "demo.html#home";
+      }
+    </script>
+  </body>
+</html>
