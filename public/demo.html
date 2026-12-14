@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>StudyPath KH – Demo</title>
+    <title>StudyPath KH</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
       rel="stylesheet"
@@ -366,6 +366,14 @@
         place-items: center;
         font-size: 13px;
         color: var(--muted);
+      }
+      .qrimg {
+        display: block;
+        width: 100%;
+        max-width: 230px;
+        margin: 10px auto;
+        border-radius: 18px;
+        background: #fff;
       }
       .ground {
         position: fixed;
@@ -1355,6 +1363,87 @@
           grid-template-columns: 1fr;
         }
       }
+
+      .subg {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 10px 0 6px;
+      }
+      .sub {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 16px 10px;
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+        text-align: center;
+        min-height: 120px;
+      }
+      .sub:hover {
+        background: var(--btn);
+      }
+      .sub .se {
+        font-size: 34px;
+        line-height: 1.1;
+      }
+      .sub small {
+        color: var(--muted);
+      }
+      .setr {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: var(--card);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 8px 0;
+      }
+      .setr > div {
+        flex: 1 1 140px;
+        min-width: 0;
+      }
+      .setr small {
+        display: block;
+        color: var(--muted);
+      }
+      .setr .chip {
+        white-space: nowrap;
+      }
+      .pdfbox {
+        min-height: 300px;
+        border: 2px dashed var(--line);
+        border-radius: 14px;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 20px;
+        background: var(--card);
+        margin: 10px 0;
+      }
+      .pdfbox .big {
+        font-size: 46px;
+      }
+      .pdfbox code {
+        font-family: monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .sep {
+        border: 0;
+        border-top: 2px dashed var(--line);
+        margin: 22px 0;
+        opacity: 0.4;
+      }
+      #pbody {
+        text-align: center;
+      }
     </style>
   </head>
   <body>
@@ -1417,7 +1506,7 @@
             </div>
             <div class="bell">
               <button class="chip" id="bl" aria-label="Notifications">
-                🔔<i class="dot"></i>
+                🔔
               </button>
               <div class="np" id="np"></div>
             </div>
@@ -1524,11 +1613,6 @@
                 </div>
               </div>
             </div>
-            <p
-              class="m"
-              data-en="Sample data for the demo."
-              data-km="ទិន្នន័យគំរូសម្រាប់ការសាកល្បង។"
-            ></p>
           </section>
           <section class="pane" id="cv">
             <button class="chip back" data-go="home">
@@ -1620,14 +1704,14 @@
             <div class="cv-grid-2">
               <div>
                 <label data-en="Full name" data-km="ឈ្មោះពេញ"></label>
-                <input id="fn" value="Sokha Lim" />
+                <input id="fn" placeholder="Sokha Lim" />
               </div>
               <div>
                 <label
                   data-en="Role / Headline"
                   data-km="តួនាទី / ចំណងជើង"
                 ></label>
-                <input id="fr" value="Social Media Marketing" />
+                <input id="fr" placeholder="Social Media Marketing" />
               </div>
             </div>
 
@@ -1635,9 +1719,11 @@
               data-en="Profile / About me"
               data-km="ប្រវត្តិសង្ខេប / អំពីខ្ញុំ"
             ></label>
-            <textarea id="fb" rows="3">
-Creative graduate who plans content, writes clear captions, and edits short videos with care and consistency.</textarea
-            >
+            <textarea
+              id="fb"
+              rows="3"
+              placeholder="Creative graduate who plans content, writes clear captions, and edits short videos."
+            ></textarea>
 
             <div class="cv-grid-2">
               <div>
@@ -1645,21 +1731,23 @@ Creative graduate who plans content, writes clear captions, and edits short vide
                   data-en="School / University"
                   data-km="សាលា / សាកលវិទ្យាល័យ"
                 ></label>
-                <input id="fs" value="Sample University, Phnom Penh" />
+                <input id="fs" placeholder="Sample University, Phnom Penh" />
               </div>
               <div>
                 <label
                   data-en="Education details"
                   data-km="ព័ត៌មានការសិក្សា"
                 ></label>
-                <input id="fe" value="2021–2025 · Bachelor's Degree" />
+                <input id="fe" placeholder="2021–2025 · Bachelor's Degree" />
               </div>
             </div>
 
             <label data-en="Work experience" data-km="បទពិសោធន៍ការងារ"></label>
-            <textarea id="fx" rows="2">
-Content Creator & Intern — Managed social posts, short videos, and event support.</textarea
-            >
+            <textarea
+              id="fx"
+              rows="2"
+              placeholder="Content Creator &amp; Intern — Managed social posts, short videos, and event support."
+            ></textarea>
 
             <div class="cv-grid-2">
               <div>
@@ -1669,7 +1757,7 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
                 ></label>
                 <input
                   id="fk"
-                  value="Canva, CapCut, Excel, Communication, Teamwork"
+                  placeholder="Canva, CapCut, Excel, Communication, Teamwork"
                 />
               </div>
               <div>
@@ -1679,7 +1767,7 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
                 ></label>
                 <input
                   id="fc"
-                  value="sokha@example.com · 012 345 678 · Phnom Penh"
+                  placeholder="sokha@example.com · 012 345 678 · Phnom Penh"
                 />
               </div>
             </div>
@@ -1692,7 +1780,7 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
                 ></label>
                 <input
                   id="flang"
-                  value="Khmer (Native), English · Basic Excel Cert"
+                  placeholder="Khmer (Native), English · Basic Excel Cert"
                 />
               </div>
               <div>
@@ -1702,7 +1790,7 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
                 ></label>
                 <input
                   id="fnote"
-                  value="Open to new roles · Organized & reliable"
+                  placeholder="Open to new roles · Organized & reliable"
                 />
               </div>
             </div>
@@ -1718,8 +1806,8 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
             </p>
             <p
               class="m"
-              data-en="Demo only: the real site makes a clean PDF after payment."
-              data-km="គ្រាន់តែជាគំរូ៖ គេហទំព័រពិតនឹងបង្កើត PDF បន្ទាប់ពីបង់ប្រាក់។"
+              data-en="After you pay, send your receipt on Telegram and we will send your CV PDF."
+              data-km="បន្ទាប់ពីបង់ប្រាក់ សូមផ្ញើវិក្កយបត្រតាម Telegram ហើយយើងនឹងផ្ញើ CV PDF ជូនអ្នក។"
             ></p>
           </section>
 
@@ -1729,6 +1817,33 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
             </button>
 
             <h2 data-en="Grade 12 practice" data-km="លំហាត់ថ្នាក់ទី១២"></h2>
+            <div id="g12">
+              <div id="g12s">
+                <p
+                  class="m"
+                  data-en="Choose a subject"
+                  data-km="ជ្រើសរើសមុខវិជ្ជា"
+                ></p>
+                <div class="subg" id="subg"></div>
+              </div>
+              <div id="g12l" hidden>
+                <button class="chip" id="g12b1">
+                  ← <span data-en="Subjects" data-km="មុខវិជ្ជា"></span>
+                </button>
+                <h3 id="g12lt"></h3>
+                <p class="m" id="g12ln"></p>
+                <div id="g12ll"></div>
+              </div>
+              <div id="g12v" hidden>
+                <button class="chip" id="g12b2">
+                  ← <span data-en="Back to list" data-km="ត្រឡប់ទៅបញ្ជី"></span>
+                </button>
+                <h3 id="g12vt"></h3>
+                <div class="pdfbox" id="g12vb"></div>
+                <div id="g12va"></div>
+              </div>
+            </div>
+            <hr class="sep" />
             <p
               class="m"
               data-en="Free sample question"
@@ -1744,16 +1859,6 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
               ><button class="btn alt opt" data-a="0">x = 4</button>
               <p id="res"></p>
             </div>
-            <button
-              class="btn"
-              data-en="Unlock full pack – $0.50"
-              data-km="ដោះសោកញ្ចប់ពេញ – $0.50"
-            ></button>
-            <p
-              class="m"
-              data-en="Real packs: 20 questions with Khmer explanations."
-              data-km="កញ្ចប់ពិត៖ ២០សំណួរ មានការពន្យល់ជាភាសាខ្មែរ។"
-            ></p>
             <div class="card center">
               <b data-en="Study timer" data-km="ម៉ោងសិក្សា"></b>
               <div class="ring">
@@ -1794,27 +1899,11 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
             </button>
 
             <h2 data-en="Job hub" data-km="មជ្ឈមណ្ឌលការងារ"></h2>
-            <p
-              class="m"
-              data-en="Sample data – verified weekly in the real site"
-              data-km="ទិន្នន័យគំរូ – ផ្ទៀងផ្ទាត់រាល់សប្តាហ៍ក្នុងគេហទំព័រពិត"
-            ></p>
-            <div class="card">
-              <b>Junior Accountant</b><span class="tag">Phnom Penh</span
-              ><span class="tag">Fresh grad OK</span>
-              <p class="m">
-                <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>: 20 Dec
-                2026
-              </p>
-            </div>
-            <div class="card">
-              <b>Marketing Intern</b><span class="tag">Siem Reap</span
-              ><span class="tag">Internship</span>
-              <p class="m">
-                <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>: 28 Dec
-                2026
-              </p>
-            </div>
+            <div
+              class="card"
+              data-en="No job listings yet. Check back soon."
+              data-km="មិនទាន់មានការងារទេ។ សូមត្រឡប់មកវិញឆាប់ៗ។"
+            ></div>
           </section>
 
           <section class="pane" id="scholarships">
@@ -1823,26 +1912,11 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
             </button>
 
             <h2 data-en="Scholarships" data-km="អាហារូបករណ៍"></h2>
-            <p
-              class="m"
-              data-en="Sample data – always check the official website"
-              data-km="ទិន្នន័យគំរូ – សូមពិនិត្យគេហទំព័រផ្លូវការជានិច្ច"
-            ></p>
-            <div class="card">
-              <b>Example Government Scholarship</b><span class="tag">Korea</span
-              ><span class="tag">Master</span><span class="tag">Full</span>
-              <p class="m">
-                <span data-en="Deadline" data-km="ថ្ងៃផុតកំណត់"></span>:
-                <span class="dl">30 Jan 2027</span> ·
-                <span data-en="Last checked" data-km="ពិនិត្យចុងក្រោយ"></span>:
-                5 Dec 2026
-              </p>
-              <button
-                class="btn alt"
-                data-en="Checklist + alerts – $1/month"
-                data-km="បញ្ជីពិនិត្យ + ការជូនដំណឹង – $1/ខែ"
-              ></button>
-            </div>
+            <div
+              class="card"
+              data-en="No scholarship listings yet. Check back soon."
+              data-km="មិនទាន់មានអាហារូបករណ៍ទេ។ សូមត្រឡប់មកវិញឆាប់ៗ។"
+            ></div>
           </section>
 
           <section class="pane" id="community">
@@ -1875,8 +1949,8 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
             <button class="btn" id="cp" data-en="Post" data-km="ផុស"></button>
             <p
               class="m"
-              data-en="Demo: posts stay on your screen only. The real site will share them with everyone."
-              data-km="គំរូ៖ ប៉ុស្តិ៍បង្ហាញតែលើអេក្រង់របស់អ្នក។ គេហទំព័រពិតនឹងចែករំលែកជាមួយអ្នកទាំងអស់គ្នា។"
+              data-en="For now, posts show only on your screen. Shared community is coming soon."
+              data-km="ពេលនេះ ប្រកាសបង្ហាញតែលើអេក្រង់របស់អ្នកប៉ុណ្ណោះ។ សហគមន៍ចែករំលែកនឹងមកដល់ឆាប់ៗ។"
             ></p>
             <div id="feed"></div>
           </section>
@@ -1901,23 +1975,36 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
     </div>
     <div class="modal" id="mod">
       <div class="win">
-        <h2 data-en="Pay with ABA" data-km="បង់ប្រាក់តាម ABA"></h2>
+        <h2
+          data-en="Pay with ABA / KHQR"
+          data-km="បង់ប្រាក់តាម ABA / KHQR"
+        ></h2>
         <p
-          data-en="Scan to pay $1.00 · Ref: CV-4821"
-          data-km="ស្កេនដើម្បីបង់ $1.00 · លេខយោង៖ CV-4821"
+          data-en="Scan to pay $1.00 with ABA or any bank app. Account: VUTH SOPHANY"
+          data-km="ស្កេនដើម្បីបង់ $1.00 ជាមួយ ABA ឬកម្មវិធីធនាគារណាមួយ។ គណនី៖ VUTH SOPHANY"
         ></p>
-        <div
-          class="qr"
-          data-en="Your ABA QR goes here"
-          data-km="ដាក់ ABA QR របស់អ្នកនៅទីនេះ"
-        ></div>
+        <img class="qrimg" src="khqr.png" alt="KHQR – VUTH SOPHANY" />
         <p
           class="m"
-          data-en="Demo: no real payment happens here."
-          data-km="គំរូ៖ គ្មានការបង់ប្រាក់ពិតទេ។"
+          data-en="After paying, send your receipt on Telegram."
+          data-km="បន្ទាប់ពីបង់ប្រាក់ សូមផ្ញើវិក្កយបត្រតាម Telegram។"
         ></p>
+        <a
+          class="btn"
+          id="mtg"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          style="text-decoration: none"
+          data-en="Send receipt on Telegram"
+          data-km="ផ្ញើវិក្កយបត្រតាម Telegram"
+        ></a>
         <button class="btn" id="mc" data-en="Close" data-km="បិទ"></button>
       </div>
+    </div>
+
+    <div class="modal" id="mod2">
+      <div class="win"><div id="pbody"></div></div>
     </div>
 
     <script>
@@ -2380,43 +2467,24 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
         Jobs: "ការងារ",
         General: "ទូទៅ",
       };
-      var posts = [
-        {
-          n: "Sreyleak",
-          g: "Grade 12",
-          t: "2h",
-          x: "Any tips for Physics chapter 3? I keep forgetting the formulas.",
-          l: 4,
-          r: [
-            {
-              n: "Dara",
-              x: "Make a one-page formula sheet and read it every morning.",
-            },
-          ],
-        },
-        {
-          n: "Vuthy",
-          g: "Scholarship",
-          t: "1d",
-          x: "Does anyone know which documents are needed for a Master scholarship?",
-          l: 2,
-          r: [],
-        },
-        {
-          n: "Malis",
-          g: "CV",
-          t: "2d",
-          x: "Fresh graduate here. Should I put a photo on my CV?",
-          l: 6,
-          r: [{ n: "Sokha", x: "Check what the job post asks for." }],
-        },
-      ];
+      var posts = []; // community posts (empty at launch)
       function nick() {
         return $("#cn").value.trim() || T("Guest", "ភ្ញៀវ");
       }
       function feed() {
         var f = $("#feed");
         f.textContent = "";
+        if (!posts.length)
+          f.appendChild(
+            E(
+              "p",
+              "m",
+              T(
+                "No posts yet. Be the first to ask a question!",
+                "មិនទាន់មានប្រកាសទេ។ សូមសួរសំណួរដំបូង!",
+              ),
+            ),
+          );
         posts.forEach(function (p) {
           var c = E("div", "card"),
             h = E("div", "m", p.n + " · " + p.t + " · ");
@@ -2490,6 +2558,7 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
       };
       function ui() {
         dash();
+        g12render();
         $("#cn").placeholder = T("Your nickname", "ឈ្មោះហៅក្រៅរបស់អ្នក");
         $("#cx").placeholder = T(
           "Write something kind and helpful…",
@@ -2519,30 +2588,13 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
         d.setDate(d.getDate() + n);
         return ymd(d);
       }
-      var tasks = [
-        { d: off(0), x: "Review Math chapter 2", done: true },
-        { d: off(0), x: "Practice 3 English questions", done: false },
-        { d: off(1), x: "Update my CV", done: false },
-        { d: off(3), x: "Prepare scholarship documents", done: false },
-      ];
-      var friends = [
-        ["Sreyleak", "Grade 12"],
-        ["Dara", "Student"],
-        ["Vuthy", "Fresh grad"],
-      ];
-      var apps = [
-        { y: "Job", t: "Junior Accountant", d: "2026-12-20" },
-        {
-          y: "Scholarship",
-          t: "Example Government Scholarship",
-          d: "2027-01-30",
-        },
-      ];
-      var evs = [
-        ["Mock exam: Math", "ប្រឡងសាកល្បង៖ គណិតវិទ្យា", "15 Dec · 09:00"],
-        ["Scholarship deadline", "ថ្ងៃផុតកំណត់អាហារូបករណ៍", "30 Jan"],
-        ["Study group", "ក្រុមសិក្សា", "Fri · 19:00"],
-      ];
+      var tasks = []; // each student adds their own
+      var friends = [];
+      var apps = [];
+      /* Upcoming events. Add ONLY confirmed ones, format:
+         ["English title", "Khmer title", "when text"]
+         Example: ["Grade 12 exam", "ប្រឡងថ្នាក់ទី១២", "Aug 2027"] */
+      var evs = [];
       var MN = [
           "January",
           "February",
@@ -2583,13 +2635,13 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
         var d = tasks.filter(function (t) {
           return t.done;
         }).length;
-        ring(1, 60, "#c9dc9e");
+        ring(1, 0, "#c9dc9e");
         ring(
           2,
           tasks.length ? Math.round((100 * d) / tasks.length) : 0,
           "#f7dde1",
         );
-        ring(3, 75, "#fbf8e3");
+        ring(3, 0, "#fbf8e3");
       }
       function cal() {
         var c = $("#cal");
@@ -2702,6 +2754,17 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
       function fl() {
         var l = $("#fl");
         l.textContent = "";
+        if (!friends.length)
+          l.appendChild(
+            E(
+              "p",
+              "m",
+              T(
+                "No friends yet. Add one below.",
+                "មិនទាន់មានមិត្តទេ។ បន្ថែមខាងក្រោម។",
+              ),
+            ),
+          );
         friends.forEach(function (f, i) {
           var r = E("div", "frd"),
             n = E("div");
@@ -2727,6 +2790,14 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
       function el() {
         var l = $("#el");
         l.textContent = "";
+        if (!evs.length)
+          l.appendChild(
+            E(
+              "p",
+              "m",
+              T("No upcoming events yet.", "មិនទាន់មានព្រឹត្តិការណ៍ទេ។"),
+            ),
+          );
         evs.forEach(function (e) {
           var r = E("div", "evi"),
             n = E("div");
@@ -2839,30 +2910,7 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
         var np = $("#np");
         np.append(
           E("b", "", T("Notifications", "ការជូនដំណឹង")),
-          E(
-            "p",
-            "m",
-            T(
-              "Sample only. Real notifications come later.",
-              "គំរូប៉ុណ្ណោះ។ ការជូនដំណឹងពិតនឹងមកក្រោយ។",
-            ),
-          ),
-          E(
-            "p",
-            "",
-            T(
-              "📅 Scholarship deadline in 14 days",
-              "📅 អាហារូបករណ៍ផុតកំណត់ក្នុង ១៤ថ្ងៃ",
-            ),
-          ),
-          E(
-            "p",
-            "",
-            T(
-              "👥 Dara sent you a friend request",
-              "👥 Dara បានផ្ញើសំណើមិត្តភក្តិ",
-            ),
-          ),
+          E("p", "m", T("No new notifications.", "គ្មានការជូនដំណឹងថ្មីទេ។")),
         );
         rings();
         cal();
@@ -2871,8 +2919,412 @@ Content Creator & Intern — Managed social posts, short videos, and event suppo
         el();
         pl();
       }
+      /* ===== Grade 12: subjects, lessons, locked answers (demo) ===== */
+      var PRICE = 0.5;
+      function kn(n) {
+        return String(n).replace(/\d/g, function (d) {
+          return "០១២៣៤៥៦៧៨៩"[d];
+        });
+      }
+      var G12S = [
+        ["math", "🧮", "Math", "គណិតវិទ្យា"],
+        ["chem", "🧪", "Chemistry", "គីមីវិទ្យា"],
+        ["phys", "⚛️", "Physics", "រូបវិទ្យា"],
+        ["bio", "🧬", "Biology", "ជីវវិទ្យា"],
+        ["hist", "📜", "History", "ប្រវត្តិវិទ្យា"],
+        ["khm", "📖", "Khmer", "ភាសាខ្មែរ"],
+      ];
+      var CHP = [6, 7, 5, 5, 7, 5, 5, 5, 6, 6];
+      var G12L = { chem: [] };
+      CHP.forEach(function (p, i) {
+        G12L.chem.push({
+          id: "chem-" + (i + 1),
+          en: "Lesson " + (i + 1),
+          km: "មេរៀនទី " + kn(i + 1),
+          pg: p,
+          file: "chemistry/lesson-" + (i < 9 ? "0" : "") + (i + 1),
+        });
+      });
+      G12L.chem.push({
+        id: "chem-x",
+        en: "Extra: Chemical bonds",
+        km: "បន្ថែម៖ ចំណងគីមី",
+        pg: 2,
+        file: "chemistry/extra-chemical-bonds",
+      });
+      var g12 = {
+        sub: null,
+        set: null,
+        mode: "q",
+        open: {},
+        pay: null,
+        ref: "",
+        paid: false,
+      };
+
+      /* ===== Real files + unlock codes ===== */
+      var TELEGRAM = "YOUR_TELEGRAM_USERNAME"; // <-- put your Telegram username here (no @)
+      var PDF_BASE = "pdfs/";
+      var UNL_KEY = "studypath_unlocked";
+      function loadUnl() {
+        try {
+          return JSON.parse(localStorage.getItem(UNL_KEY) || "{}") || {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveUnl() {
+        try {
+          localStorage.setItem(UNL_KEY, JSON.stringify(g12.open));
+        } catch (e) {}
+      }
+      g12.open = loadUnl();
+      function qUrl(x) {
+        return PDF_BASE + x.file + "-questions.pdf";
+      }
+      function ansUrl(x, code) {
+        return PDF_BASE + x.file + "-answers-" + code + ".pdf";
+      }
+      function isPdf(url) {
+        return fetch(url, { method: "HEAD", cache: "no-store" })
+          .then(function (r) {
+            return r.ok && /pdf/i.test(r.headers.get("content-type") || "");
+          })
+          .catch(function () {
+            return false;
+          });
+      }
+      function tgLink(text) {
+        return "https://t.me/" + TELEGRAM + "?text=" + encodeURIComponent(text);
+      }
+      function g12name(id) {
+        var r = G12S.filter(function (s) {
+          return s[0] == id;
+        })[0];
+        return r ? T(r[2], r[3]) : "";
+      }
+      function pgText(n) {
+        return T(n + " pages", kn(n) + " ទំព័រ");
+      }
+      function g12render() {
+        var lv = g12.set ? 2 : g12.sub ? 1 : 0;
+        $("#g12s").hidden = lv != 0;
+        $("#g12l").hidden = lv != 1;
+        $("#g12v").hidden = lv != 2;
+        var sg = $("#subg");
+        sg.textContent = "";
+        G12S.forEach(function (s) {
+          var n = (G12L[s[0]] || []).length,
+            b = E("button", "sub");
+          b.append(
+            E("span", "se", s[1]),
+            E("b", "", T(s[2], s[3])),
+            E(
+              "small",
+              "",
+              n
+                ? T(n + " sets", kn(n) + " ឈុត")
+                : T("Coming soon", "នឹងមកដល់ឆាប់ៗ"),
+            ),
+          );
+          b.onclick = function () {
+            g12.sub = s[0];
+            g12render();
+          };
+          sg.appendChild(b);
+        });
+        if (lv == 1) {
+          $("#g12lt").textContent = g12name(g12.sub);
+          var list = $("#g12ll"),
+            sets = G12L[g12.sub] || [];
+          list.textContent = "";
+          $("#g12ln").textContent = sets.length
+            ? T(
+                "Questions are free. Answers unlock after payment.",
+                "សំណួរឥតគិតថ្លៃ។ ចម្លើយដោះសោបន្ទាប់ពីបង់ប្រាក់។",
+              )
+            : "";
+          if (!sets.length)
+            list.appendChild(
+              E(
+                "div",
+                "card",
+                T(
+                  "Coming soon. PDFs for this subject will appear here.",
+                  "នឹងមកដល់ឆាប់ៗ។ ឯកសារ PDF សម្រាប់មុខវិជ្ជានេះនឹងបង្ហាញនៅទីនេះ។",
+                ),
+              ),
+            );
+          sets.forEach(function (x) {
+            var r = E("div", "setr"),
+              info = E("div");
+            info.append(
+              E("b", "", T(x.en, x.km)),
+              E("small", "", pgText(x.pg)),
+            );
+            var qb = E(
+                "button",
+                "chip",
+                T("📄 Questions (free)", "📄 សំណួរ (ឥតគិតថ្លៃ)"),
+              ),
+              ab;
+            qb.onclick = function () {
+              g12.set = x;
+              g12.mode = "q";
+              g12render();
+              window.scrollTo(0, 0);
+            };
+            if (g12.open[x.id]) {
+              ab = E("button", "chip", T("✅ Open answers", "✅ បើកចម្លើយ"));
+              ab.onclick = function () {
+                g12.set = x;
+                g12.mode = "a";
+                g12render();
+                window.scrollTo(0, 0);
+              };
+            } else {
+              ab = E(
+                "button",
+                "chip",
+                T(
+                  "🔒 Answers – $" + PRICE.toFixed(2),
+                  "🔒 ចម្លើយ – $" + PRICE.toFixed(2),
+                ),
+              );
+              ab.onclick = function () {
+                payOpen(x);
+              };
+            }
+            r.append(info, qb, ab);
+            list.appendChild(r);
+          });
+        }
+        if (lv == 2) {
+          var x = g12.set,
+            isA = g12.mode == "a";
+          $("#g12vt").textContent =
+            g12name(g12.sub) +
+            " · " +
+            T(x.en, x.km) +
+            " – " +
+            (isA ? T("Answers", "ចម្លើយ") : T("Questions", "សំណួរ"));
+          var vb = $("#g12vb");
+          vb.textContent = "";
+          vb.appendChild(
+            E(
+              "b",
+              "",
+              isA
+                ? T("Answer sheet (PDF)", "សន្លឹកចម្លើយ (PDF)")
+                : T("Question sheet (PDF)", "សន្លឹកសំណួរ (PDF)"),
+            ),
+          );
+          var holder = E("div");
+          vb.appendChild(holder);
+          holder.appendChild(E("p", "m", T("Loading…", "កំពុងផ្ទុក…")));
+          var pdfUrl = isA ? ansUrl(x, g12.open[x.id]) : qUrl(x);
+          isPdf(pdfUrl).then(function (ok) {
+            holder.textContent = "";
+            if (!ok) {
+              holder.appendChild(
+                E(
+                  "p",
+                  "m",
+                  isA
+                    ? T(
+                        "Could not open this file. Check your internet and try again.",
+                        "មិនអាចបើកឯកសារនេះបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។",
+                      )
+                    : T(
+                        "This question sheet is coming soon.",
+                        "សន្លឹកសំណួរនេះនឹងមកដល់ឆាប់ៗ។",
+                      ),
+                ),
+              );
+              return;
+            }
+            var fr = document.createElement("iframe");
+            fr.src = pdfUrl;
+            fr.title = isA ? "Answers" : "Questions";
+            fr.style.cssText =
+              "width:100%;height:70vh;border:0;border-radius:12px;background:#fff;margin-top:10px";
+            holder.appendChild(fr);
+            var dl = E(
+              "a",
+              "btn",
+              T("⬇ Open / Download PDF", "⬇ បើក / ទាញយក PDF"),
+            );
+            dl.href = pdfUrl;
+            dl.target = "_blank";
+            dl.rel = "noopener";
+            dl.style.textDecoration = "none";
+            holder.appendChild(dl);
+          });
+          var va = $("#g12va");
+          va.textContent = "";
+          if (!isA) {
+            if (g12.open[x.id]) {
+              var o = E("button", "btn", T("✅ Open answers", "✅ បើកចម្លើយ"));
+              o.onclick = function () {
+                g12.mode = "a";
+                g12render();
+              };
+              va.appendChild(o);
+            } else {
+              var u = E(
+                "button",
+                "btn",
+                T(
+                  "🔒 Unlock answers – $" + PRICE.toFixed(2),
+                  "🔒 ដោះសោចម្លើយ – $" + PRICE.toFixed(2),
+                ),
+              );
+              u.onclick = function () {
+                payOpen(x);
+              };
+              va.appendChild(u);
+            }
+          }
+        }
+        if ($("#mod2").classList.contains("on")) payui();
+      }
+      $("#g12b1").onclick = function () {
+        g12.sub = null;
+        g12render();
+      };
+      $("#g12b2").onclick = function () {
+        g12.set = null;
+        g12render();
+      };
+      function payOpen(x) {
+        g12.pay = x;
+        g12.paid = false;
+        g12.ref = "CH-" + (1000 + Math.floor(Math.random() * 9000));
+        payui();
+        $("#mod2").classList.add("on");
+      }
+      function payui() {
+        var x = g12.pay,
+          b = $("#pbody");
+        if (!x) return;
+        b.textContent = "";
+        var lessonName = g12name(g12.sub || "chem") + " · " + T(x.en, x.km);
+        var qr = document.createElement("img");
+        qr.src = "khqr.png";
+        qr.alt = "KHQR – VUTH SOPHANY";
+        qr.className = "qrimg";
+        b.append(
+          E("h2", "", T("Unlock answers", "ដោះសោចម្លើយ")),
+          E("p", "", lessonName),
+          E(
+            "p",
+            "",
+            T(
+              "Step 1: Pay $" +
+                PRICE.toFixed(2) +
+                " by scanning this QR with ABA or any bank app.",
+              "ជំហាន ១៖ បង់ $" +
+                PRICE.toFixed(2) +
+                " ដោយស្កេន QR នេះជាមួយ ABA ឬកម្មវិធីធនាគារណាមួយ។",
+            ),
+          ),
+          qr,
+          E("p", "m", T("Account: VUTH SOPHANY", "គណនី៖ VUTH SOPHANY")),
+          E(
+            "p",
+            "m",
+            T(
+              "Write this reference in the remark: ",
+              "សរសេរលេខយោងនេះក្នុងកំណត់សម្គាល់៖ ",
+            ) + g12.ref,
+          ),
+          E(
+            "p",
+            "",
+            T(
+              "Step 2: Send your receipt on Telegram. We will reply with your unlock code (usually within 15 minutes).",
+              "ជំហាន ២៖ ផ្ញើវិក្កយបត្រតាម Telegram។ យើងនឹងផ្ញើលេខកូដដោះសោជូនអ្នក (ជាធម្មតាក្នុង ១៥នាទី)។",
+            ),
+          ),
+        );
+        var tg = E(
+          "a",
+          "btn",
+          T("Send receipt on Telegram", "ផ្ញើវិក្កយបត្រតាម Telegram"),
+        );
+        tg.href = tgLink(
+          "Paid $" +
+            PRICE.toFixed(2) +
+            " · ref " +
+            g12.ref +
+            " · " +
+            lessonName +
+            " (" +
+            x.id +
+            ")",
+        );
+        tg.target = "_blank";
+        tg.rel = "noopener";
+        tg.style.textDecoration = "none";
+        b.appendChild(tg);
+
+        b.appendChild(
+          E(
+            "p",
+            "",
+            T(
+              "Step 3: Enter your unlock code.",
+              "ជំហាន ៣៖ បញ្ចូលលេខកូដដោះសោរបស់អ្នក។",
+            ),
+          ),
+        );
+        var inp = document.createElement("input");
+        inp.id = "ucode";
+        inp.maxLength = 12;
+        inp.autocomplete = "off";
+        inp.setAttribute("autocapitalize", "off");
+        inp.setAttribute("aria-label", "unlock code");
+        b.appendChild(inp);
+        var msg = E("p", "m", "");
+        var ub = E("button", "btn", T("Unlock", "ដោះសោ"));
+        function tryUnlock() {
+          var code = (inp.value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+          if (!code) return;
+          msg.textContent = T("Checking…", "កំពុងពិនិត្យ…");
+          isPdf(ansUrl(x, code)).then(function (ok) {
+            if (!ok) {
+              msg.textContent = T(
+                "Wrong code or connection problem. Please try again.",
+                "លេខកូដមិនត្រឹមត្រូវ ឬមានបញ្ហាអ៊ីនធឺណិត។ សូមព្យាយាមម្តងទៀត។",
+              );
+              return;
+            }
+            g12.open[x.id] = code;
+            saveUnl();
+            g12.set = x;
+            g12.mode = "a";
+            $("#mod2").classList.remove("on");
+            g12render();
+            window.scrollTo(0, 0);
+          });
+        }
+        ub.onclick = tryUnlock;
+        inp.addEventListener("keydown", function (e) {
+          if (e.key == "Enter") tryUnlock();
+        });
+        b.append(ub, msg);
+        var c = E("button", "btn alt", T("Close", "បិទ"));
+        c.onclick = function () {
+          $("#mod2").classList.remove("on");
+        };
+        b.appendChild(c);
+      }
+      /* ===== end Grade 12 ===== */
       tset(25);
-      $("#cn").value = "Sophia";
+      $("#mtg").href = "https://t.me/" + TELEGRAM;
       $("#cn").addEventListener("input", dash);
       var h = location.hash.slice(1);
       if (names[h]) view = h;
